@@ -1,0 +1,1627 @@
+[
+    {
+        "id": 1,
+        "titulo": "Semana 1: Fundamentos y POO",
+        "tipo": "Sets",
+        "contenido": "### 🧠 Archivo de Inteligencia: Fundamentos y POO\n\nAntes de lanzarte a codear, necesitas dominar estas herramientas tácticas:\n\n* **Manipulación Avanzada:** Las listas por comprensión te permiten crear listas filtrando datos en una sola línea `[exp para exp in lista if cond]`. El slicing (`secuencia[inicio:término:pasos]`) sirve para invertir o rebanar. Los f-strings (`f'Hola {nombre}'`) inyectan variables en texto de forma limpia.\n* **Programación Orientada a Objetos (POO):** Las variables de instancia (`self.x`) pertenecen a cada objeto. Las variables de clase se comparten entre todas las instancias. Usamos `_` para atributos protegidos y `__` para ultra-privados (lo que activa el name mangling: `_NombreClase__atributo`).\n* **Archivos (I/O):** Usa `open()` especificando `encoding='utf-8'` para no perder tildes. Usa `with` (Context Managers) para cerrar archivos automáticamente pase lo que pase. Modos `wb` o `rb` manipulan bytes en vez de strings.\n* **Typing:** Anotar variables (`num: int = 5`) y retornos (`-> str:`) hace el código profesional. Apóyate en el módulo `typing` para usar `List`, `Optional` y `Union`.",
+        "curso_id": 1,
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. El Filtro de BQ",
+                "objetivo": "Escribe una función `filtro_bq(lista)` que reciba una lista de números enteros. Utilizando *listas por comprensión*, extrae únicamente los números pares. Luego, usando *slicing*, retorna esa nueva lista invertida.",
+                "casos_prueba": [
+                    {
+                        "input": "print(filtro_bq([1, 2, 3, 4, 5, 6, 7, 8]))",
+                        "output": "[8, 6, 4, 2]"
+                    },
+                    {
+                        "input": "print(filtro_bq([10, 15, 20, 25]))",
+                        "output": "[20, 10]"
+                    },
+                    {
+                        "input": "print(filtro_bq([1, 3, 5, 7]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(filtro_bq([2, 4, 6]))",
+                        "output": "[6, 4, 2]"
+                    },
+                    {
+                        "input": "print(filtro_bq([-4, -3, -2, -1, 0, 1, 2]))",
+                        "output": "[2, 0, -2, -4]"
+                    },
+                    {
+                        "input": "print(filtro_bq([0]))",
+                        "output": "[0]"
+                    },
+                    {
+                        "input": "print(filtro_bq([100, 200, 300]))",
+                        "output": "[300, 200, 100]"
+                    },
+                    {
+                        "input": "print(filtro_bq([7, 14, 21, 28]))",
+                        "output": "[28, 14]"
+                    },
+                    {
+                        "input": "print(filtro_bq([2]))",
+                        "output": "[2]"
+                    },
+                    {
+                        "input": "print(filtro_bq([8, 8, 8]))",
+                        "output": "[8, 8, 8]"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Reporte de Misión",
+                "objetivo": "Escribe una función `generar_reporte(nombre, cantidad, precio)`. Utiliza un f-string para retornar exactamente: 'Agente: [nombre] | Total: $[cantidad * precio (con 2 decimales)]'.",
+                "casos_prueba": [
+                    {
+                        "input": "print(generar_reporte('beaqs', 3, 15.5))",
+                        "output": "Agente: beaqs | Total: $46.50"
+                    },
+                    {
+                        "input": "print(generar_reporte('Neo', 5, 10.0))",
+                        "output": "Agente: Neo | Total: $50.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Trinity', 1, 99.99))",
+                        "output": "Agente: Trinity | Total: $99.99"
+                    },
+                    {
+                        "input": "print(generar_reporte('Morpheus', 0, 50.5))",
+                        "output": "Agente: Morpheus | Total: $0.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Smith', 10, 0.0))",
+                        "output": "Agente: Smith | Total: $0.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Cypher', 2, 3.333))",
+                        "output": "Agente: Cypher | Total: $6.67"
+                    },
+                    {
+                        "input": "print(generar_reporte('A', 100, 1.11))",
+                        "output": "Agente: A | Total: $111.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('X', 7, 7.77))",
+                        "output": "Agente: X | Total: $54.39"
+                    },
+                    {
+                        "input": "print(generar_reporte('Ghost', 4, 25.0))",
+                        "output": "Agente: Ghost | Total: $100.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Niobe', 3, 33.3333))",
+                        "output": "Agente: Niobe | Total: $100.00"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Tu Primer Servidor",
+                "objetivo": "Define una clase `Servidor`. En su inicializador, debe recibir un `nombre` y establecer un atributo de instancia `estado` igual a 'Offline'. Crea un método `encender()` que cambie su estado a 'Online'.",
+                "casos_prueba": [
+                    {
+                        "input": "s = Servidor('Nexus')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Alpha')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Beta')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Gamma')\nprint(s.estado)",
+                        "output": "Offline"
+                    },
+                    {
+                        "input": "s = Servidor('Delta')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Epsilon')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Zeta')\nprint(s.estado)",
+                        "output": "Offline"
+                    },
+                    {
+                        "input": "s = Servidor('Omega')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Sigma')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Theta')\nprint(s.estado)",
+                        "output": "Offline"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Registro Cuántico",
+                "objetivo": "Crea una clase `Usuario` con una variable de clase `correlativo = 1`. Al instanciarla, asigna un atributo de instancia `id` igual al correlativo actual, y luego aumenta el correlativo de la clase en 1.",
+                "casos_prueba": [
+                    {
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nu2 = Usuario()\nprint(f'{u1.id} {u2.id}')",
+                        "output": "1 2"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu = Usuario()\nprint(u.id)",
+                        "output": "1"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nu2 = Usuario()\nu3 = Usuario()\nprint(u3.id)",
+                        "output": "3"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nprint(Usuario.correlativo)",
+                        "output": "2"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nusers = [Usuario() for _ in range(5)]\nprint(users[-1].id)",
+                        "output": "5"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 10\nu = Usuario()\nprint(u.id)",
+                        "output": "10"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nu2 = Usuario()\nprint(u1.id == u2.id)",
+                        "output": "False"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\n[Usuario() for _ in range(10)]\nprint(Usuario.correlativo)",
+                        "output": "11"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 5\nu1 = Usuario()\nu2 = Usuario()\nprint(f'{u1.id} {u2.id}')",
+                        "output": "5 6"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nprint(hasattr(Usuario, 'correlativo'))",
+                        "output": "True"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Bóveda de Datos",
+                "objetivo": "Construye una clase `Cuenta` con un atributo protegido `_saldo` (inicial 0). Implementa un método `depositar(monto)` que sume al saldo, y `obtener_saldo()` que lo retorne.",
+                "casos_prueba": [
+                    {
+                        "input": "c = Cuenta()\nc.depositar(100)\nprint(c.obtener_saldo())",
+                        "output": "100"
+                    },
+                    {
+                        "input": "c = Cuenta()\nprint(c.obtener_saldo())",
+                        "output": "0"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(50)\nc.depositar(50)\nprint(c.obtener_saldo())",
+                        "output": "100"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(10.5)\nprint(c.obtener_saldo())",
+                        "output": "10.5"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(999)\nprint(c.obtener_saldo())",
+                        "output": "999"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(250)\nprint(c.obtener_saldo())",
+                        "output": "250"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(1)\nprint(c.obtener_saldo())",
+                        "output": "1"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(33.3)\nprint(c.obtener_saldo())",
+                        "output": "33.3"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(500)\nc.depositar(500)\nprint(c.obtener_saldo())",
+                        "output": "1000"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(777)\nprint(c.obtener_saldo())",
+                        "output": "777"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "titulo": "6. Infiltración de Sistema",
+                "objetivo": "Existe una clase predefinida en la memoria llamada `SistemaSeguridad` con `self.__password`. Crea una función `infiltrar(sis)` que reciba la instancia y retorne su contraseña vulnerando el encapsulamiento usando el name mangling de Python.",
+                "casos_prueba": [
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('BQ_Admin')\nprint(infiltrar(sis))",
+                        "output": "BQ_Admin"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Hack1')\nprint(infiltrar(sis))",
+                        "output": "Hack1"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('123')\nprint(infiltrar(sis))",
+                        "output": "123"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Admin')\nprint(infiltrar(sis))",
+                        "output": "Admin"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Root')\nprint(infiltrar(sis))",
+                        "output": "Root"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Pass')\nprint(infiltrar(sis))",
+                        "output": "Pass"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('None')\nprint(infiltrar(sis))",
+                        "output": "None"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('qwerty')\nprint(infiltrar(sis))",
+                        "output": "qwerty"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Beyond')\nprint(infiltrar(sis))",
+                        "output": "Beyond"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Quest')\nprint(infiltrar(sis))",
+                        "output": "Quest"
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "titulo": "7. Lectura Segura",
+                "objetivo": "Escribe una función `leer_archivo(texto)`. Retorna una lista por comprensión con las palabras que posean estrictamente más de 5 caracteres.",
+                "casos_prueba": [
+                    {
+                        "input": "print(leer_archivo('Hola, Bienvenido a BQ, Test'))",
+                        "output": "['Bienvenido']"
+                    },
+                    {
+                        "input": "print(leer_archivo('123456, 123'))",
+                        "output": "['123456,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('a, abcdef'))",
+                        "output": "['abcdef']"
+                    },
+                    {
+                        "input": "print(leer_archivo('Python, Java, C'))",
+                        "output": "['Python,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('12345, 123456'))",
+                        "output": "['12345,', '123456']"
+                    },
+                    {
+                        "input": "print(leer_archivo('BeyondQuest, BQ'))",
+                        "output": "['BeyondQuest,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('Hola Mundo, Hello World'))",
+                        "output": "['Mundo,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('abc, def, ghi'))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(leer_archivo('1234567'))",
+                        "output": "['1234567']"
+                    },
+                    {
+                        "input": "print(leer_archivo('murcielago, sol'))",
+                        "output": "['murcielago,']"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "titulo": "8. Fragmentos de Bytes",
+                "objetivo": "Crea una función `procesar_bytes(texto)`. Conviértelo a bytes, concaténale estrictamente `b'_BQC'`, y retorna un entero con la longitud total del objeto binario.",
+                "casos_prueba": [
+                    {
+                        "input": "print(procesar_bytes('Data'))",
+                        "output": "8"
+                    },
+                    {
+                        "input": "print(procesar_bytes('A'))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(procesar_bytes('Hola Mundo'))",
+                        "output": "14"
+                    },
+                    {
+                        "input": "print(procesar_bytes('BQ'))",
+                        "output": "6"
+                    },
+                    {
+                        "input": "print(procesar_bytes('Python'))",
+                        "output": "10"
+                    },
+                    {
+                        "input": "print(procesar_bytes('1234567890'))",
+                        "output": "14"
+                    },
+                    {
+                        "input": "print(procesar_bytes('abcde'))",
+                        "output": "9"
+                    },
+                    {
+                        "input": "print(procesar_bytes('BeyondQuest'))",
+                        "output": "15"
+                    },
+                    {
+                        "input": "print(procesar_bytes('x'))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(procesar_bytes('test'))",
+                        "output": "8"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "titulo": "9. Arquitectura Estricta",
+                "objetivo": "Crea la función `procesar_datos(lista, bono)`. Retorna la suma total de los valores de la lista más el bono.",
+                "casos_prueba": [
+                    {
+                        "input": "print(procesar_datos([1.5, 2.5, 3.0], 10))",
+                        "output": "17.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([1, 2, 3], 0))",
+                        "output": "6"
+                    },
+                    {
+                        "input": "print(procesar_datos([0, 0, 0], 5))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(procesar_datos([10.5, 0.5, 0], 0))",
+                        "output": "11.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([-5, 5, 0], 0))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(procesar_datos([100, 0, 0], 50))",
+                        "output": "150"
+                    },
+                    {
+                        "input": "print(procesar_datos([1, 1, 1], 10))",
+                        "output": "13"
+                    },
+                    {
+                        "input": "print(procesar_datos([0.0, 0, 0], 0))",
+                        "output": "0.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([-10.5, -2.5, 0], 13))",
+                        "output": "0.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([2, 2, 2], 2))",
+                        "output": "8"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "titulo": "10. El Motor de BeyondQuest",
+                "objetivo": "Crea la clase `Terminal`. Variable de clase `sesiones = 0`. El `__init__(self, usuario)` aumenta sesiones en 1 y crea `__historial = []`. `ejecutar(comando)` guarda en historial y retorna '[usuario] ejecutó: comando'.",
+                "casos_prueba": [
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('init'))",
+                        "output": "[beaqs] ejecutó: init"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('ping'))",
+                        "output": "[beaqs] ejecutó: ping"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('ls'))",
+                        "output": "[beaqs] ejecutó: ls"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('cd'))",
+                        "output": "[beaqs] ejecutó: cd"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('sudo'))",
+                        "output": "[beaqs] ejecutó: sudo"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('clear'))",
+                        "output": "[beaqs] ejecutó: clear"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('exit'))",
+                        "output": "[beaqs] ejecutó: exit"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('run'))",
+                        "output": "[beaqs] ejecutó: run"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('test'))",
+                        "output": "[beaqs] ejecutó: test"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('start'))",
+                        "output": "[beaqs] ejecutó: start"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "titulo": "Semana 3: Estructura de Datos",
+        "tipo": "Sets",
+        "contenido": "Esta evaluación cubre el dominio de estructuras de datos en Python: Tuplas y Named Tuples[cite: 1], Stacks y Colas eficientes con Deque[cite: 2], Diccionarios y Defaultdicts[cite: 3], Sets y operaciones de conjuntos[cite: 4], y el manejo de argumentos variables (*args, **kwargs)[cite: 5].",
+        "curso_id": 1,
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. El Archivero de Reliquias (Tuplas - Nivel Medio)",
+                "objetivo": "Eres el encargado de un museo galáctico. Recibes una tupla con datos de reliquias: `(nombre, año, (latitud, longitud), rareza)`. Debes escribir una función `procesar_reliquia(datos)` que utilice desempaquetado[cite: 1] para extraer la ubicación y el nombre, y retorne un f-string: 'Reliquia [nombre] ubicada en Lat: [lat], Lon: [lon]'.",
+                "casos_prueba": [
+                    {
+                        "input": "print(procesar_reliquia(('Cáliz', 1200, (-33.4, -70.6), 'Épica')))",
+                        "output": "Reliquia Cáliz ubicada en Lat: -33.4, Lon: -70.6"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Sable', 2150, (40.7, -74.0), 'Rara')))",
+                        "output": "Reliquia Sable ubicada en Lat: 40.7, Lon: -74.0"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Mapa', 1500, (51.5, -0.1), 'Común')))",
+                        "output": "Reliquia Mapa ubicada en Lat: 51.5, Lon: -0.1"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Gema', 500, (35.6, 139.7), 'Legendaria')))",
+                        "output": "Reliquia Gema ubicada en Lat: 35.6, Lon: 139.7"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Libro', 1850, (-23.5, -46.6), 'Rara')))",
+                        "output": "Reliquia Libro ubicada en Lat: -23.5, Lon: -46.6"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Disco', 1977, (0.0, 0.0), 'Épica')))",
+                        "output": "Reliquia Disco ubicada en Lat: 0.0, Lon: 0.0"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Anillo', -100, (31.2, 30.0), 'Única')))",
+                        "output": "Reliquia Anillo ubicada en Lat: 31.2, Lon: 30.0"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Corona', 1350, (48.8, 2.3), 'Rara')))",
+                        "output": "Reliquia Corona ubicada en Lat: 48.8, Lon: 2.3"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Daga', 1600, (39.9, 116.4), 'Común')))",
+                        "output": "Reliquia Daga ubicada en Lat: 39.9, Lon: 116.4"
+                    },
+                    {
+                        "input": "print(procesar_reliquia(('Ídolo', 800, (-12.0, -77.0), 'Épica')))",
+                        "output": "Reliquia Ídolo ubicada en Lat: -12.0, Lon: -77.0"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Actualización del Registro Estelar (NamedTuples - Nivel Difícil)",
+                "objetivo": "Crea una función `actualizar_registro(estrella_nt, nueva_magnitud)`. La entrada es una `namedtuple` llamada `Estrella` con campos `nombre`, `id` y `magnitud`. Como las tuplas son inmutables[cite: 1], debes usar el método `_replace` para generar una copia con la nueva magnitud y retornarla.",
+                "casos_prueba": [
+                    {
+                        "input": "from collections import namedtuple\nEstrella = namedtuple('Estrella', 'nombre id magnitud')\ne = Estrella('Sirius', 1, 1.46)\nprint(actualizar_registro(e, 1.5).magnitud)",
+                        "output": "1.5"
+                    },
+                    {
+                        "input": "e = Estrella('Vega', 2, 0.03)\nprint(actualizar_registro(e, 0.05).nombre)",
+                        "output": "Vega"
+                    },
+                    {
+                        "input": "e = Estrella('Rigel', 3, 0.13)\nprint(type(actualizar_registro(e, 0.2)).__name__)",
+                        "output": "Estrella"
+                    },
+                    {
+                        "input": "e = Estrella('Polaris', 4, 1.97)\nprint(actualizar_registro(e, 2.0).id)",
+                        "output": "4"
+                    },
+                    {
+                        "input": "e = Estrella('Betelgeuse', 5, 0.42)\nprint(actualizar_registro(e, 0.5).magnitud)",
+                        "output": "0.5"
+                    },
+                    {
+                        "input": "e = Estrella('Altair', 6, 0.77)\nprint(actualizar_registro(e, 0.8).magnitud)",
+                        "output": "0.8"
+                    },
+                    {
+                        "input": "e = Estrella('Antares', 7, 1.06)\nprint(actualizar_registro(e, 1.1).magnitud)",
+                        "output": "1.1"
+                    },
+                    {
+                        "input": "e = Estrella('Deneb', 8, 1.25)\nprint(actualizar_registro(e, 1.3).magnitud)",
+                        "output": "1.3"
+                    },
+                    {
+                        "input": "e = Estrella('Castor', 9, 1.58)\nprint(actualizar_registro(e, 1.6).magnitud)",
+                        "output": "1.6"
+                    },
+                    {
+                        "input": "e = Estrella('Pollux', 10, 1.14)\nprint(actualizar_registro(e, 1.2).magnitud)",
+                        "output": "1.2"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. El Desafío del Palíndromo Eficiente (Deque - Nivel Medio)",
+                "objetivo": "Utilizando un `deque` del módulo `collections`[cite: 2], escribe una función `es_simetrico(cadena)` que determine si una palabra es palíndroma comparando y extrayendo los extremos simultáneamente. Ignora mayúsculas.",
+                "casos_prueba": [
+                    {
+                        "input": "print(es_simetrico('Reconocer'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(es_simetrico('Python'))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "print(es_simetrico('Ana'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(es_simetrico('Somos'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(es_simetrico('Beyond'))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "print(es_simetrico('Radar'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(es_simetrico('A'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(es_simetrico(''))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(es_simetrico('Abba'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(es_simetrico('Anilina'))",
+                        "output": "True"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Simulador de Almacén LIFO-FIFO (Stacks/Queues - Nivel Difícil)",
+                "objetivo": "Crea una función `gestionar_inventario(comandos)`. Los comandos son una lista de tuplas `(tipo, valor)` donde tipo es 'Llegada' (agrega al inventario) o 'Despacho'. Debes usar un `deque`[cite: 2] para que el despacho sea de tipo FIFO (el primero que llegó es el primero que sale). Retorna el inventario final como lista.",
+                "casos_prueba": [
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 'A'), ('Llegada', 'B'), ('Despacho', None)]))",
+                        "output": "['B']"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 1), ('Llegada', 2), ('Llegada', 3), ('Despacho', None)]))",
+                        "output": "[2, 3]"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 'X'), ('Despacho', None)]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Despacho', None)]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 'P'), ('Llegada', 'Q'), ('Despacho', None), ('Despacho', None)]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 10), ('Llegada', 20), ('Despacho', None), ('Llegada', 30)]))",
+                        "output": "[20, 30]"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 'Alpha'), ('Llegada', 'Beta')]))",
+                        "output": "['Alpha', 'Beta']"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 'A'), ('Despacho', None), ('Llegada', 'B')]))",
+                        "output": "['B']"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 1), ('Llegada', 2), ('Despacho', None), ('Despacho', None), ('Despacho', None)]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(gestionar_inventario([('Llegada', 'Final')]))",
+                        "output": "['Final']"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. El Traductor de Divisas (Diccionarios - Nivel Medio)",
+                "objetivo": "Crea una función `obtener_cambio(monedas, pais)`. Recibe un diccionario `monedas`[cite: 3] y un string `pais`. Usa el método `.get()` para retornar la moneda asociada o 'Moneda Desconocida' si el país no existe.",
+                "casos_prueba": [
+                    {
+                        "input": "m = {'Chile': 'Peso', 'España': 'Euro'}; print(obtener_cambio(m, 'Chile'))",
+                        "output": "Peso"
+                    },
+                    {
+                        "input": "m = {'Brasil': 'Real'}; print(obtener_cambio(m, 'Argentina'))",
+                        "output": "Moneda Desconocida"
+                    },
+                    {
+                        "input": "m = {}; print(obtener_cambio(m, 'Perú'))",
+                        "output": "Moneda Desconocida"
+                    },
+                    {
+                        "input": "m = {'Japón': 'Yen'}; print(obtener_cambio(m, 'Japón'))",
+                        "output": "Yen"
+                    },
+                    {
+                        "input": "m = {'USA': 'Dolar'}; print(obtener_cambio(m, 'UK'))",
+                        "output": "Moneda Desconocida"
+                    },
+                    {
+                        "input": "m = {'China': 'Yuan', 'India': 'Rupia'}; print(obtener_cambio(m, 'China'))",
+                        "output": "Yuan"
+                    },
+                    {
+                        "input": "m = {'Rusia': 'Rublo'}; print(obtener_cambio(m, 'Rusia'))",
+                        "output": "Rublo"
+                    },
+                    {
+                        "input": "m = {'México': 'Peso'}; print(obtener_cambio(m, 'Chile'))",
+                        "output": "Moneda Desconocida"
+                    },
+                    {
+                        "input": "m = {'Corea': 'Won'}; print(obtener_cambio(m, 'Corea'))",
+                        "output": "Won"
+                    },
+                    {
+                        "input": "m = {'Suiza': 'Franco'}; print(obtener_cambio(m, 'Italia'))",
+                        "output": "Moneda Desconocida"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "titulo": "6. Analizador de Frecuencia Galáctica (Defaultdict - Nivel Difícil)",
+                "objetivo": "Dada una señal (string), escribe `contar_frecuencia(señal)` que retorne un `defaultdict(int)`[cite: 3] con el conteo de cada carácter. Si un carácter no se ha visto antes, debe inicializarse en 0 automáticamente.",
+                "casos_prueba": [
+                    {
+                        "input": "f = contar_frecuencia('aba'); print(dict(f))",
+                        "output": "{'a': 2, 'b': 1}"
+                    },
+                    {
+                        "input": "f = contar_frecuencia('...'); print(f['.'])",
+                        "output": "3"
+                    },
+                    {
+                        "input": "f = contar_frecuencia(''); print(dict(f))",
+                        "output": "{}"
+                    },
+                    {
+                        "input": "f = contar_frecuencia('xyz'); print(f['w'])",
+                        "output": "0"
+                    },
+                    {
+                        "input": "f = contar_frecuencia('AAAA'); print(f['A'])",
+                        "output": "4"
+                    },
+                    {
+                        "input": "f = contar_frecuencia('1212'); print(dict(f))",
+                        "output": "{'1': 2, '2': 2}"
+                    },
+                    {
+                        "input": "f = contar_frecuencia(' '); print(f[' '])",
+                        "output": "1"
+                    },
+                    {
+                        "input": "f = contar_frecuencia('abc'); print(len(f))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "f = contar_frecuencia('!!!'); print(f['!'])",
+                        "output": "3"
+                    },
+                    {
+                        "input": "f = contar_frecuencia('code'); print(f['e'])",
+                        "output": "1"
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "titulo": "7. El Club de Artistas (Sets - Nivel Medio)",
+                "objetivo": "Escribe `artistas_comunes(lista_a, lista_b)` que reciba dos listas de artistas. Conviértelas a `set`[cite: 4] y retorna la intersección de ambos como una lista ordenada.",
+                "casos_prueba": [
+                    {
+                        "input": "print(artistas_comunes(['Sting', 'Mon'], ['Sting', 'Daddy']))",
+                        "output": "['Sting']"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['A', 'B'], ['C', 'D']))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['X'], ['X']))",
+                        "output": "['X']"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['A', 'B', 'C'], ['C', 'B', 'A']))",
+                        "output": "['A', 'B', 'C']"
+                    },
+                    {
+                        "input": "print(artistas_comunes([], ['A']))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['Solo'], []))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['A', 'A'], ['A', 'B']))",
+                        "output": "['A']"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['B', 'A'], ['A', 'B']))",
+                        "output": "['A', 'B']"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['1', '2'], ['2', '3']))",
+                        "output": "['2']"
+                    },
+                    {
+                        "input": "print(artistas_comunes(['Z'], ['Z', 'Z']))",
+                        "output": "['Z']"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "titulo": "8. Filtro de Invitados Exclusivos (Sets - Nivel Difícil)",
+                "objetivo": "Recibes dos sets: `invitados_total` y `confirmados`. Retorna un set con los invitados que **no** han confirmado (diferencia de conjuntos[cite: 4]). Además, si un invitado 'Vip' no ha confirmado, agrégalo a un set de 'Alertas'. Retorna ambos sets en una tupla.",
+                "casos_prueba": [
+                    {
+                        "input": "print(gestionar_pases({'A', 'Vip', 'B'}, {'A'}))",
+                        "output": "({'Vip', 'B'}, {'Vip'})"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'Vip'}, {'Vip'}))",
+                        "output": "(set(), set())"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'A'}, {'B'}))",
+                        "output": "({'A'}, set())"
+                    },
+                    {
+                        "input": "print(gestionar_pases(set(), set()))",
+                        "output": "(set(), set())"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'Vip', 'C'}, {'D'}))",
+                        "output": "({'Vip', 'C'}, {'Vip'})"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'X', 'Y'}, {'X', 'Y'}))",
+                        "output": "(set(), set())"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'Vip1', 'Vip'}, {'B'}))",
+                        "output": "({'Vip1', 'Vip'}, {'Vip'})"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'A', 'B'}, {'A', 'B'}))",
+                        "output": "(set(), set())"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'Z'}, set()))",
+                        "output": "({'Z'}, set())"
+                    },
+                    {
+                        "input": "print(gestionar_pases({'Vip'}, set()))",
+                        "output": "({'Vip'}, {'Vip'})"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "titulo": "9. El Sumador Universal (*args - Nivel Medio)",
+                "objetivo": "Define una función `super_suma(*args)` que reciba una cantidad variable de números[cite: 5]. Debe retornar la suma de todos los valores que sean estrictamente positivos.",
+                "casos_prueba": [
+                    {
+                        "input": "print(super_suma(1, -2, 3))",
+                        "output": "4"
+                    },
+                    {
+                        "input": "print(super_suma(-1, -5))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(super_suma())",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(super_suma(10, 20))",
+                        "output": "30"
+                    },
+                    {
+                        "input": "print(super_suma(0, 0))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(super_suma(5))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(super_suma(1, 1, 1, -1))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "print(super_suma(-100, 50))",
+                        "output": "50"
+                    },
+                    {
+                        "input": "print(super_suma(2.5, 2.5))",
+                        "output": "5.0"
+                    },
+                    {
+                        "input": "print(super_suma(0.1, -0.1))",
+                        "output": "0.1"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "titulo": "10. El Configurador Dinámico (**kwargs - Nivel Difícil)",
+                "objetivo": "Escribe `crear_perfil(nombre, **kwargs)`. El nombre es obligatorio. Los `kwargs`[cite: 5] representan atributos del usuario. Retorna un string: 'Perfil: [nombre] | Atributos: [cantidad de kwargs]'. Si entre los kwargs viene 'rol', el string debe ser: 'Perfil: [nombre] ([rol]) | Atributos: [cantidad de kwargs - 1]'.",
+                "casos_prueba": [
+                    {
+                        "input": "print(crear_perfil('Benja', edad=19, rol='Admin'))",
+                        "output": "Perfil: Benja (Admin) | Atributos: 1"
+                    },
+                    {
+                        "input": "print(crear_perfil('Beaqs', hobby='Tenis'))",
+                        "output": "Perfil: Beaqs | Atributos: 1"
+                    },
+                    {
+                        "input": "print(crear_perfil('Neo'))",
+                        "output": "Perfil: Neo | Atributos: 0"
+                    },
+                    {
+                        "input": "print(crear_perfil('Trinity', rol='Agente'))",
+                        "output": "Perfil: Trinity (Agente) | Atributos: 0"
+                    },
+                    {
+                        "input": "print(crear_perfil('Smith', rol='Virus', fuerza=100))",
+                        "output": "Perfil: Smith (Virus) | Atributos: 1"
+                    },
+                    {
+                        "input": "print(crear_perfil('Morpheus', nave='Nab'))",
+                        "output": "Perfil: Morpheus | Atributos: 1"
+                    },
+                    {
+                        "input": "print(crear_perfil('User', a=1, b=2, c=3))",
+                        "output": "Perfil: User | Atributos: 3"
+                    },
+                    {
+                        "input": "print(crear_perfil('Guest', rol='Invitado', exp=0))",
+                        "output": "Perfil: Guest (Invitado) | Atributos: 1"
+                    },
+                    {
+                        "input": "print(crear_perfil('Test', x=10))",
+                        "output": "Perfil: Test | Atributos: 1"
+                    },
+                    {
+                        "input": "print(crear_perfil('Admin', rol='Super', god=True))",
+                        "output": "Perfil: Admin (Super) | Atributos: 1"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "titulo": "Semana 4: OOP Avanzado",
+        "tipo": "Sets",
+        "contenido": "### Resumen teórico\nEsta evaluación aborda Programación Orientada a Objetos en Python desde una mirada de ingeniería galáctica: herencia, sobreescritura, super(), polimorfismo, duck typing, sobrecarga de operadores, multiherencia, MRO y resolución de conflictos. También se evalúa el uso de clases abstractas para imponer contratos de implementación.\n\nLos decoradores se trabajan como funciones de primera clase capaces de envolver comportamiento mediante closures, junto con patrones frecuentes como properties y métodos estáticos. Además, se incluyen preguntas de modelamiento mediante diagramas de clases, relaciones de contención/herencia y validación estructural de diseños.\n\nFinalmente, los ejercicios bonus incorporan metaclases como mecanismo avanzado para modificar la creación de clases, automatizar registros, impedir comportamientos no deseados o implementar patrones como singleton.",
+        "curso_id": 1,
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Motores heredados de Orión",
+                "objetivo": "Implementa calcular_potencia_flota(naves). Debes modelar una clase base Nave y subclases como Scout y Cargo, reutilizando inicialización común. Cada nave base aporta energia * 2; una Scout agrega scan * 3; una Cargo agrega carga // 10. Retorna una lista con las potencias en el mismo orden de entrada. Si faltan campos opcionales, usa 0.",
+                "casos_prueba": [
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Scout','energia':10,'scan':2},{'clase':'Cargo','energia':8,'carga':25}]))",
+                        "output": "[26, 18]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Nave','energia':5},{'clase':'Scout','energia':5,'scan':0}]))",
+                        "output": "[10, 10]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Cargo','energia':1,'carga':99}]))",
+                        "output": "[11]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Scout','energia':0,'scan':10},{'clase':'Nave','energia':7}]))",
+                        "output": "[30, 14]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Cargo','energia':12,'carga':5},{'clase':'Scout','energia':3,'scan':4}]))",
+                        "output": "[24, 18]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Nave','energia':-2}]))",
+                        "output": "[-4]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Scout','energia':4},{'clase':'Cargo','energia':4}]))",
+                        "output": "[8, 8]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Cargo','energia':10,'carga':100},{'clase':'Scout','energia':10,'scan':10},{'clase':'Nave','energia':10}]))",
+                        "output": "[30, 50, 20]"
+                    },
+                    {
+                        "input": "print(calcular_potencia_flota([{'clase':'Scout','energia':2,'scan':2},{'clase':'Scout','energia':2,'scan':3}]))",
+                        "output": "[10, 13]"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Hangares de reemplazo cuántico",
+                "objetivo": "Implementa simular_hangares(eventos). Usa herencia y sobreescritura: una nave base consume distancia; un Drone consume distancia * 2. Los eventos son tuplas ('base', id, energia), ('drone', id, energia, escudo) y ('move', id, distancia). Si se crea un id existente, se reemplaza el objeto. La energía nunca baja de 0 y los movimientos a ids inexistentes se ignoran. Retorna una lista ordenada alfabéticamente de tuplas (id, energia_final).",
+                "casos_prueba": [
+                    {
+                        "input": "print(simular_hangares([('base','A',10),('drone','B',5,2),('move','A',3),('move','B',3)]))",
+                        "output": "[('A', 7), ('B', 0)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('drone','X',0,10),('move','X',4),('move','X',4)]))",
+                        "output": "[('X', 0)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('base','N',-5),('move','N',2)]))",
+                        "output": "[('N', 0)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('drone','D',7,0),('move','D',2)]))",
+                        "output": "[('D', 3)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('base','A',5),('drone','A',5,5),('move','A',2)]))",
+                        "output": "[('A', 1)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('drone','Z',3,1),('move','Q',9),('move','Z',1)]))",
+                        "output": "[('Z', 1)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('base','B',4),('move','B',10),('move','B',1)]))",
+                        "output": "[('B', 0)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('drone','D1',10,3),('drone','D2',10,4),('move','D1',2),('move','D2',2)]))",
+                        "output": "[('D1', 6), ('D2', 6)]"
+                    },
+                    {
+                        "input": "print(simular_hangares([('base','A',1),('drone','B',1,1),('move','A',1),('move','B',1),('move','C',1)]))",
+                        "output": "[('A', 0), ('B', 0)]"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Protocolos polimórficos de Neón",
+                "objetivo": "Implementa activar_modulos(modulos). Cada elemento representa un objeto distinto con una interfaz común activar(): laser retorna L más el doble del valor, escudo retorna S más valor + 5, y eco retorna el texto invertido. Ignora tipos desconocidos. Retorna los resultados unidos por |. El objetivo es aplicar polimorfismo o duck typing sin depender de condicionales extensos en la lógica principal.",
+                "casos_prueba": [
+                    {
+                        "input": "print(activar_modulos([('laser',3),('escudo',4),('eco','ab')]))",
+                        "output": "L6|S9|ba"
+                    },
+                    {
+                        "input": "print(activar_modulos([('eco','neo'),('laser',0)]))",
+                        "output": "oen|L0"
+                    },
+                    {
+                        "input": "print(activar_modulos([]))",
+                        "output": ""
+                    },
+                    {
+                        "input": "print(activar_modulos([('escudo',-2),('laser',5)]))",
+                        "output": "S3|L10"
+                    },
+                    {
+                        "input": "print(activar_modulos([('eco',''),('escudo',1)]))",
+                        "output": "|S6"
+                    },
+                    {
+                        "input": "print(activar_modulos([('laser',2),('laser',2),('escudo',2)]))",
+                        "output": "L4|L4|S7"
+                    },
+                    {
+                        "input": "print(activar_modulos([('desconocido',9),('eco','x')]))",
+                        "output": "x"
+                    },
+                    {
+                        "input": "print(activar_modulos([('eco','á'),('laser',1)]))",
+                        "output": "á|L2"
+                    },
+                    {
+                        "input": "print(activar_modulos([('escudo',10)]))",
+                        "output": "S15"
+                    },
+                    {
+                        "input": "print(activar_modulos([('laser',-3),('eco','cyber')]))",
+                        "output": "L-6|rebyc"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Sobrecarga en el hiperespacio",
+                "objetivo": "Implementa fusionar_vectores_hiperespacio(vectores). Debes crear una clase Vector2D que soporte suma con +, representación legible y cálculo de magnitud Manhattan. A partir de una lista de tuplas (x, y), suma todos los vectores desde el vector nulo y retorna el string '<x,y>:m', donde m = abs(x) + abs(y). Debe funcionar para lista vacía, negativos y muchos vectores.",
+                "casos_prueba": [
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(1,2),(3,4)]))",
+                        "output": "<4,6>:10"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(1,2),(3,4),(5,6)]))",
+                        "output": "<9,12>:21"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([]))",
+                        "output": "<0,0>:0"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(0,0)]))",
+                        "output": "<0,0>:0"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(-1,2),(1,-2)]))",
+                        "output": "<0,0>:0"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(10,10),(-5,5)]))",
+                        "output": "<5,15>:20"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(2,3),(2,3),(2,3)]))",
+                        "output": "<6,9>:15"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(100,200),(-50,-100),(1,1)]))",
+                        "output": "<51,101>:152"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(7,0),(0,7)]))",
+                        "output": "<7,7>:14"
+                    },
+                    {
+                        "input": "print(fusionar_vectores_hiperespacio([(1,-1),(-1,1),(0,0)]))",
+                        "output": "<0,0>:0"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Consejo de roles sintéticos",
+                "objetivo": "Implementa resolver_conflicto_mro(rol_a, rol_b). Simula la resolución de métodos de una clase que hereda en el orden (rol_a, rol_b). Los roles conocidos responden: docente -> enseñar, investigador -> publicar, piloto -> navegar, base -> existir. Retorna la primera respuesta encontrada siguiendo el orden de herencia; si ninguna existe, retorna silencio.",
+                "casos_prueba": [
+                    {
+                        "input": "print(resolver_conflicto_mro('docente','investigador'))",
+                        "output": "enseñar"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('investigador','docente'))",
+                        "output": "publicar"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('piloto','docente'))",
+                        "output": "navegar"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('x','y'))",
+                        "output": "silencio"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('docente','docente'))",
+                        "output": "enseñar"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('investigador','piloto'))",
+                        "output": "publicar"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('piloto','investigador'))",
+                        "output": "navegar"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('base','docente'))",
+                        "output": "existir"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('docente','base'))",
+                        "output": "enseñar"
+                    },
+                    {
+                        "input": "print(resolver_conflicto_mro('piloto','x'))",
+                        "output": "navegar"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "titulo": "6. Diamante de plasma cooperativo",
+                "objetivo": "Implementa canalizar_super_cooperativo(pasos). Modela una cadena cooperativa de multiherencia donde cada rol procesa un paso y delega correctamente con super(). Cada tupla (tipo, energia) aporta: core suma energia, left suma energia * 2, right suma energia * 3, avatar suma energia * 5; tipos desconocidos se ignoran. Retorna 'TRAZA:total', donde la traza concatena C, L, R, A en el orden procesado.",
+                "casos_prueba": [
+                    {
+                        "input": "print(canalizar_super_cooperativo([('core',5),('left',2),('right',3),('avatar',7)]))",
+                        "output": "CLRA:53"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('avatar',1),('left',10),('right',20)]))",
+                        "output": "ALR:85"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([]))",
+                        "output": ":0"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('core',0),('left',0),('right',0)]))",
+                        "output": "CLR:0"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('right',5),('left',5)]))",
+                        "output": "RL:25"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('avatar',-1),('core',2)]))",
+                        "output": "AC:-3"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('left',4),('left',4),('right',1)]))",
+                        "output": "LLR:19"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('core',100)]))",
+                        "output": "C:100"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('avatar',10),('unknown',99)]))",
+                        "output": "A:50"
+                    },
+                    {
+                        "input": "print(canalizar_super_cooperativo([('right',-3),('left',6),('avatar',2)]))",
+                        "output": "RLA:13"
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "titulo": "7. Geometría orbital abstracta",
+                "objetivo": "Implementa calcular_area_colonias(figuras). Usa una clase abstracta Figura con método abstracto area(). Las figuras válidas son cuadrado, con área lado ** 2, y circulo, usando π simplificado como 3, con área 3 * radio ** 2. Ignora tipos desconocidos y retorna la suma total como entero.",
+                "casos_prueba": [
+                    {
+                        "input": "print(calcular_area_colonias([('cuadrado',3),('circulo',2)]))",
+                        "output": "21"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('cuadrado',0)]))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('circulo',1)]))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([]))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('triangulo',5)]))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('cuadrado',-2),('circulo',3)]))",
+                        "output": "31"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('circulo',0),('cuadrado',4)]))",
+                        "output": "16"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('cuadrado',10),('cuadrado',1)]))",
+                        "output": "101"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('circulo',2),('circulo',2)]))",
+                        "output": "24"
+                    },
+                    {
+                        "input": "print(calcular_area_colonias([('x',1),('cuadrado',2)]))",
+                        "output": "4"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "titulo": "8. Escuadrón ABC-9",
+                "objetivo": "Implementa ejecutar_unidades_abc(unidades). Define una clase abstracta UnidadGalactica que obliga a implementar ejecutar(). minero retorna energia * 4; medico retorna energia * 3 + 1. Ignora unidades no registradas. Retorna una lista con los resultados en el orden recibido. La dificultad está en mantener una fábrica limpia de clases concretas y no instanciar la clase abstracta.",
+                "casos_prueba": [
+                    {
+                        "input": "print(ejecutar_unidades_abc([('minero',5),('medico',3)]))",
+                        "output": "[20, 10]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('minero',0),('medico',0)]))",
+                        "output": "[0, 1]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('x',10)]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('minero',-2)]))",
+                        "output": "[-8]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('medico',-2)]))",
+                        "output": "[-5]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('minero',2),('minero',2),('medico',2)]))",
+                        "output": "[8, 8, 7]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('medico',10),('x',1),('minero',1)]))",
+                        "output": "[31, 4]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('minero',100)]))",
+                        "output": "[400]"
+                    },
+                    {
+                        "input": "print(ejecutar_unidades_abc([('medico',1),('medico',2)]))",
+                        "output": "[4, 7]"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "titulo": "9. Decorador de transmisiones cifradas",
+                "objetivo": "Implementa decorar_transmisiones(mensajes). Crea un decorador que transforme la salida de una función de transmisión: cada mensaje debe convertirse a mayúsculas y envolverse como <<MENSAJE>>. Retorna una lista con las transmisiones decoradas. Debe preservar espacios y caracteres especiales.",
+                "casos_prueba": [
+                    {
+                        "input": "print(decorar_transmisiones(['hola','neo']))",
+                        "output": "['<<HOLA>>', '<<NEO>>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones(['x']))",
+                        "output": "['<<X>>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones(['a','bb','ccc']))",
+                        "output": "['<<A>>', '<<BB>>', '<<CCC>>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones(['']))",
+                        "output": "['<<>>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones(['Cyber Punk']))",
+                        "output": "['<<CYBER PUNK>>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones(['áé']))",
+                        "output": "['<<ÁÉ>>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones([' x ']))",
+                        "output": "['<< X >>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones(['bot','404']))",
+                        "output": "['<<BOT>>', '<<404>>']"
+                    },
+                    {
+                        "input": "print(decorar_transmisiones(['Neon','City','AI']))",
+                        "output": "['<<NEON>>', '<<CITY>>', '<<AI>>']"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "titulo": "10. Auditor de núcleo con cierre",
+                "objetivo": "Implementa auditar_nucleo_cache(numeros). Usa un decorador con closure que cuente cuántas veces se ha llamado a la función decorada durante una ejecución. Para cada número n, la función base calcula n * n, y el decorador suma el número de llamada actual. Retorna la lista de resultados. El contador debe reiniciarse en cada llamada externa a auditar_nucleo_cache.",
+                "casos_prueba": [
+                    {
+                        "input": "print(auditar_nucleo_cache([1,2,3]))",
+                        "output": "[2, 6, 12]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([0,0]))",
+                        "output": "[1, 2]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([-1,2]))",
+                        "output": "[2, 6]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([10]))",
+                        "output": "[101]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([3,3,3]))",
+                        "output": "[10, 11, 12]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([5,-5,5]))",
+                        "output": "[26, 27, 28]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([100,1]))",
+                        "output": "[10001, 3]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([-2,-3]))",
+                        "output": "[5, 11]"
+                    },
+                    {
+                        "input": "print(auditar_nucleo_cache([7,8,9,10]))",
+                        "output": "[50, 66, 84, 104]"
+                    }
+                ]
+            },
+            {
+                "id": 11,
+                "titulo": "11. Mapa UML de la estación Epsilon",
+                "objetivo": "Implementa contar_relaciones_contenidas(diagrama). El input es un diccionario donde cada clave es una clase y su valor es una lista de clases contenidas como atributos. Retorna la cantidad total de relaciones de contención representadas. No debes validar existencia de nodos ni ciclos; solo contar relaciones declaradas.",
+                "casos_prueba": [
+                    {
+                        "input": "print(contar_relaciones_contenidas({'Juego':['Mario','Goomba'],'Mario':[]}))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'A':['B'],'B':['C'],'C':[]}))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({}))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'Nave':[]}))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'A':['B','C'],'B':[],'C':[]}))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'A':['B'],'B':[],'X':['Y']}))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'A':['A']}))",
+                        "output": "1"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'Base':['Hija'],'Hija':['Nieta'],'Nieta':[]}))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'Sistema':['Motor','Sensor'],'Motor':['Piston'],'Sensor':[],'Piston':[]}))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "print(contar_relaciones_contenidas({'A':['B'],'B':['A']}))",
+                        "output": "2"
+                    }
+                ]
+            },
+            {
+                "id": 12,
+                "titulo": "12. Árbol de herencia prohibido",
+                "objetivo": "Implementa validar_diagrama_herencia(grafo). El grafo representa relaciones de herencia dirigidas: cada clase apunta a sus subclases. Retorna ok si no hay ciclos y ciclo si existe herencia circular, incluyendo autoherencia. Debe funcionar aunque aparezcan subclases que no estén declaradas como claves.",
+                "casos_prueba": [
+                    {
+                        "input": "print(validar_diagrama_herencia({'A':['B'],'B':['C'],'C':[]}))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'A':['B'],'B':['A']}))",
+                        "output": "ciclo"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({}))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'A':[]}))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'A':['B','C'],'B':[],'C':['D'],'D':[]}))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'A':['B'],'B':['C'],'C':['A']}))",
+                        "output": "ciclo"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'X':['Y'],'Y':['Z'],'Z':[],'A':['B'],'B':[]}))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'A':['A']}))",
+                        "output": "ciclo"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'A':['B'],'C':['D']}))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_diagrama_herencia({'Root':['L','R'],'L':['LL'],'R':['RR'],'LL':[],'RR':[]}))",
+                        "output": "ok"
+                    }
+                ]
+            },
+            {
+                "id": 13,
+                "titulo": "13. Metaclase inspectora de androides",
+                "objetivo": "Implementa generar_atributos_auditados(atributos). Simula una metaclase que, al crear una clase, agrega versiones auditadas de cada atributo con prefijo audit_. Retorna la lista ordenada alfabéticamente de nombres generados. Debe preservar duplicados si generan nombres duplicados en el resultado esperado por sorted.",
+                "casos_prueba": [
+                    {
+                        "input": "print(generar_atributos_auditados(['hp','mana']))",
+                        "output": "['audit_hp', 'audit_mana']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['x']))",
+                        "output": "['audit_x']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['hp','hp']))",
+                        "output": "['audit_hp', 'audit_hp']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['ataque_total','def']))",
+                        "output": "['audit_ataque_total', 'audit_def']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['A','b']))",
+                        "output": "['audit_A', 'audit_b']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['__oculto']))",
+                        "output": "['audit___oculto']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['vida','nivel','xp']))",
+                        "output": "['audit_nivel', 'audit_vida', 'audit_xp']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['123']))",
+                        "output": "['audit_123']"
+                    },
+                    {
+                        "input": "print(generar_atributos_auditados(['con espacio']))",
+                        "output": "['audit_con espacio']"
+                    }
+                ]
+            },
+            {
+                "id": 14,
+                "titulo": "14. Registro singleton de la Ciudad-Malla",
+                "objetivo": "Implementa registro_singleton_clases(nombres). Simula una metaclase tipo singleton/registro: al solicitar instancias por nombre de clase, solo se crea la primera de cada nombre exacto y las siguientes solicitudes reutilizan la existente. Retorna la lista de nombres creados por primera vez, preservando orden. El matching es sensible a mayúsculas.",
+                "casos_prueba": [
+                    {
+                        "input": "print(registro_singleton_clases(['A','B','A']))",
+                        "output": "['A', 'B']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['X']))",
+                        "output": "['X']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['A','A','A']))",
+                        "output": "['A']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['B','A','B','C']))",
+                        "output": "['B', 'A', 'C']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['z','Z']))",
+                        "output": "['z', 'Z']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['Core','Core2','Core']))",
+                        "output": "['Core', 'Core2']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['1','1']))",
+                        "output": "['1']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['A','B','C','D']))",
+                        "output": "['A', 'B', 'C', 'D']"
+                    },
+                    {
+                        "input": "print(registro_singleton_clases(['Neo','Neo','neo']))",
+                        "output": "['Neo', 'neo']"
+                    }
+                ]
+            }
+        ]
+    }
+]
