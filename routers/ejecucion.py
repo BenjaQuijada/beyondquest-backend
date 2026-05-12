@@ -1,7 +1,13 @@
 import subprocess
 import datetime
 import time
-from fastapi import APIRouter
+import sys
+import os
+
+# Asegurar que la carpeta backend esté en el path de Python
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from fastapi import APIRouter, Header
 from models import EnvioEjercicio, CodigoGuardar, EnvioPersonalizado
 from database import leer_evaluaciones, leer_codigo_guardado, escribir_codigo_guardado
 
@@ -17,11 +23,11 @@ router = APIRouter(tags=["ejecucion"])
 
 
 @router.post("/ejecutar")
-def ejecutar_codigo(envio: EnvioEjercicio):
+def ejecutar_codigo(envio: EnvioEjercicio, user_id: str = Header(default="default", alias="User-Id")):
     if envio.lenguaje.lower() != "python":
         return {"status": "error", "mensaje": "Solo soporta Python."}
         
-    evaluaciones = leer_evaluaciones()
+    evaluaciones = leer_evaluaciones(user_id)
     evaluacion = next((e for e in evaluaciones if e["id"] == envio.id_evaluacion), None)
     
     if evaluacion:
@@ -67,7 +73,7 @@ def ejecutar_codigo(envio: EnvioEjercicio):
                 input=input_data,
                 capture_output=True,
                 text=True,
-                timeout=3
+                timeout=1.0 # Reduced from 3s to 1s to make it much faster
             )
             fin = time.time()
             duracion_ms = round((fin - inicio) * 1000, 2)
@@ -102,6 +108,7 @@ def ejecutar_codigo(envio: EnvioEjercicio):
                 "test": idx + 1,
                 "estado": "timeout"
             })
+            break # Abort early to prevent waiting for all subsequent cases
             
     aprobado = tests_pasados == len(casos)
     
@@ -115,7 +122,7 @@ def ejecutar_codigo(envio: EnvioEjercicio):
         elif r["estado"] == "error":
             salida_consola += f"⚠️ Test {r['test']}: Error de ejecución\n   {r['error']}\n"
         elif r["estado"] == "timeout":
-            salida_consola += f"⏳ Test {r['test']}: Timeout (Tardó más de 3 segundos)\n"
+            salida_consola += f"⏳ Test {r['test']}: Timeout (Tardó más de 1 segundo)\n"
             
     if aprobado:
         salida_consola += "\n🎉 ¡Felicidades! Todos los casos de prueba pasaron."
@@ -129,8 +136,8 @@ def ejecutar_codigo(envio: EnvioEjercicio):
 
 
 @router.post("/guardar_codigo")
-def guardar_codigo(datos: CodigoGuardar):
-    historial = leer_codigo_guardado()
+def guardar_codigo(datos: CodigoGuardar, user_id: str = Header(default="default", alias="User-Id")):
+    historial = leer_codigo_guardado(user_id)
     key = f"{datos.id_evaluacion}-{datos.id_pregunta}"
     
     if key not in historial:
@@ -146,20 +153,20 @@ def guardar_codigo(datos: CodigoGuardar):
     if len(historial[key]) > 10:
         historial[key] = historial[key][-10:]
     
-    escribir_codigo_guardado(historial)
+    escribir_codigo_guardado(historial, user_id)
     return {"status": "guardado", "mensaje": "Código guardado exitosamente."}
 
 
 @router.get("/codigo_guardado/{id_evaluacion}/{id_pregunta}")
-def obtener_codigo_guardado(id_evaluacion: int, id_pregunta: int):
-    historial = leer_codigo_guardado()
+def obtener_codigo_guardado(id_evaluacion: int, id_pregunta: int, user_id: str = Header(default="default", alias="User-Id")):
+    historial = leer_codigo_guardado(user_id)
     key = f"{id_evaluacion}-{id_pregunta}"
     return historial.get(key, [])
 
 
 @router.get("/codigo_guardado/todos")
-def obtener_todos_codigos_guardados():
-    historial = leer_codigo_guardado()
+def obtener_todos_codigos_guardados(user_id: str = Header(default="default", alias="User-Id")):
+    historial = leer_codigo_guardado(user_id)
     res = {}
     for key, entregas in historial.items():
         if entregas:
