@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Union
 from pydantic import BaseModel
 
 class EnvioEjercicio(BaseModel):
@@ -36,7 +36,7 @@ class Evaluacion(BaseModel):
 
 class CodigoGuardar(BaseModel):
     id_evaluacion: int
-    id_pregunta: int
+    id_pregunta: Union[int, str]
     codigo: str
     resultados_tests: list = []
 
