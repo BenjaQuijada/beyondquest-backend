@@ -1,29 +1,21 @@
 import os
 import json
-import sqlite3
+from dotenv import load_dotenv
+from supabase import create_client, Client
 
-DB_NAME = "beyondquest.db"
+load_dotenv()
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+
+if SUPABASE_URL and SUPABASE_KEY:
+    supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+else:
+    print("ADVERTENCIA: No se encontraron SUPABASE_URL o SUPABASE_KEY en .env")
+    supabase = None
+
 ARCHIVO_JSON = "evaluaciones.json"
 ARCHIVO_CODIGO = "codigo_guardado.json"
-
-def init_db():
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS user_data (
-            user_id TEXT PRIMARY KEY,
-            evaluaciones TEXT,
-            codigo_guardado TEXT
-        )
-    ''')
-    conn.commit()
-    conn.close()
-
-# Initialize DB on load
-init_db()
-
-def get_db_connection():
-    return sqlite3.connect(DB_NAME)
 
 def get_default_evaluaciones():
     if os.path.exists(ARCHIVO_JSON):
@@ -40,7 +32,9 @@ def get_default_codigo():
 def normalizar_esquema_evaluaciones(evals):
     if not isinstance(evals, list):
         return evals
-    for e in evals:
+    for idx, e in enumerate(evals):
+        if "id" not in e:
+            e["id"] = idx + 1
         if "preguntas" in e and isinstance(e["preguntas"], list):
             for p in e["preguntas"]:
                 if "soporte" not in p or p["soporte"] is None:
@@ -50,20 +44,23 @@ def normalizar_esquema_evaluaciones(evals):
     return evals
 
 def leer_evaluaciones(user_id="default"):
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute('SELECT evaluaciones FROM user_data WHERE user_id = ?', (user_id,))
-    row = cursor.fetchone()
+    if not supabase:
+        return []
     
-    if row and row[0]:
-        conn.close()
-        try:
-            evals = json.loads(row[0])
-            return normalizar_esquema_evaluaciones(evals)
-        except Exception:
-            return json.loads(row[0])
-    
-    # User does not exist in DB
+    try:
+        response = supabase.table('user_data').select('evaluaciones').eq('user_id', user_id).execute()
+        
+        if response.data and len(response.data) > 0 and response.data[0].get('evaluaciones'):
+            evals_str = response.data[0]['evaluaciones']
+            try:
+                evals = json.loads(evals_str)
+                return normalizar_esquema_evaluaciones(evals)
+            except Exception:
+                return json.loads(evals_str)
+    except Exception as e:
+        print(f"Error leyendo de Supabase: {e}")
+
+    # Si no existe en la BD o falla
     default_evals = get_default_evaluaciones()
     default_codigo = get_default_codigo()
     
@@ -73,59 +70,82 @@ def leer_evaluaciones(user_id="default"):
     except Exception:
         default_evals_str = default_evals
 
-    cursor.execute('INSERT INTO user_data (user_id, evaluaciones, codigo_guardado) VALUES (?, ?, ?)', (user_id, default_evals_str, default_codigo))
-    conn.commit()
-    conn.close()
-    
+    try:
+        supabase.table('user_data').insert({
+            'user_id': user_id,
+            'evaluaciones': default_evals_str,
+            'codigo_guardado': default_codigo
+        }).execute()
+    except Exception as e:
+        print(f"Error insertando default en Supabase: {e}")
+        
     return json.loads(default_evals_str)
 
 def guardar_evaluaciones(datos, user_id="default", user_email=""):
+    if not supabase:
+        return
+        
     datos_normalizados = normalizar_esquema_evaluaciones(datos)
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute('SELECT 1 FROM user_data WHERE user_id = ?', (user_id,))
-    if not cursor.fetchone():
-        default_codigo = get_default_codigo()
-        cursor.execute('INSERT INTO user_data (user_id, evaluaciones, codigo_guardado) VALUES (?, ?, ?)', (user_id, json.dumps(datos_normalizados, ensure_ascii=False), default_codigo))
-    else:
-        cursor.execute('UPDATE user_data SET evaluaciones = ? WHERE user_id = ?', (json.dumps(datos_normalizados, ensure_ascii=False), user_id))
-    conn.commit()
-    conn.close()
+    evals_str = json.dumps(datos_normalizados, ensure_ascii=False)
     
-    # If the user is the admin, also overwrite the global JSON
+    try:
+        response = supabase.table('user_data').select('user_id').eq('user_id', user_id).execute()
+        if not response.data or len(response.data) == 0:
+            default_codigo = get_default_codigo()
+            supabase.table('user_data').insert({
+                'user_id': user_id,
+                'evaluaciones': evals_str,
+                'codigo_guardado': default_codigo
+            }).execute()
+        else:
+            supabase.table('user_data').update({
+                'evaluaciones': evals_str
+            }).eq('user_id', user_id).execute()
+    except Exception as e:
+        print(f"Error guardando evaluaciones en Supabase: {e}")
+    
     if user_email == "benjaquijada57@gmail.com":
         with open(ARCHIVO_JSON, "w", encoding="utf-8") as f:
             json.dump(datos_normalizados, f, indent=4, ensure_ascii=False)
 
-
 def leer_codigo_guardado(user_id="default"):
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute('SELECT codigo_guardado FROM user_data WHERE user_id = ?', (user_id,))
-    row = cursor.fetchone()
-    
-    if row and row[0]:
-        conn.close()
-        return json.loads(row[0])
+    if not supabase:
+        return {}
         
-    # User does not exist in DB
-    default_evals = get_default_evaluaciones()
+    try:
+        response = supabase.table('user_data').select('codigo_guardado').eq('user_id', user_id).execute()
+        if response.data and len(response.data) > 0 and response.data[0].get('codigo_guardado'):
+            codigo_str = response.data[0]['codigo_guardado']
+            return json.loads(codigo_str)
+    except Exception as e:
+        print(f"Error leyendo código de Supabase: {e}")
+        
     default_codigo = get_default_codigo()
-    
-    cursor.execute('INSERT INTO user_data (user_id, evaluaciones, codigo_guardado) VALUES (?, ?, ?)', (user_id, default_evals, default_codigo))
-    conn.commit()
-    conn.close()
-    
     return json.loads(default_codigo)
 
 def escribir_codigo_guardado(datos, user_id="default"):
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute('SELECT 1 FROM user_data WHERE user_id = ?', (user_id,))
-    if not cursor.fetchone():
-        default_evals = get_default_evaluaciones()
-        cursor.execute('INSERT INTO user_data (user_id, evaluaciones, codigo_guardado) VALUES (?, ?, ?)', (user_id, default_evals, json.dumps(datos, ensure_ascii=False)))
-    else:
-        cursor.execute('UPDATE user_data SET codigo_guardado = ? WHERE user_id = ?', (json.dumps(datos, ensure_ascii=False), user_id))
-    conn.commit()
-    conn.close()
+    if not supabase:
+        return
+        
+    codigo_str = json.dumps(datos, ensure_ascii=False)
+    try:
+        response = supabase.table('user_data').select('user_id').eq('user_id', user_id).execute()
+        if not response.data or len(response.data) == 0:
+            default_evals = get_default_evaluaciones()
+            try:
+                normalized_default = normalizar_esquema_evaluaciones(json.loads(default_evals))
+                default_evals_str = json.dumps(normalized_default, ensure_ascii=False)
+            except Exception:
+                default_evals_str = default_evals
+                
+            supabase.table('user_data').insert({
+                'user_id': user_id,
+                'evaluaciones': default_evals_str,
+                'codigo_guardado': codigo_str
+            }).execute()
+        else:
+            supabase.table('user_data').update({
+                'codigo_guardado': codigo_str
+            }).eq('user_id', user_id).execute()
+    except Exception as e:
+        print(f"Error guardando código en Supabase: {e}")
