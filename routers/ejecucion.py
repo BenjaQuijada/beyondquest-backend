@@ -66,7 +66,7 @@ def ejecutar_codigo(envio: EnvioEjercicio, user_id: str = Header(default="defaul
                     codigo_a_ejecutar = envio.codigo
                 
                 resultado = subprocess.run(
-                    ["python", "-c", codigo_a_ejecutar], 
+                    [sys.executable, "-c", codigo_a_ejecutar], 
                     capture_output=True, text=True, timeout=5,
                     cwd=temp_dir
                 )
@@ -121,7 +121,7 @@ def ejecutar_codigo(envio: EnvioEjercicio, user_id: str = Header(default="defaul
                     codigo_a_ejecutar = f"{envio.codigo}\n\n{input_data}"
                 
                 resultado = subprocess.run(
-                    ["python", "-c", codigo_a_ejecutar],
+                    [sys.executable, "-c", codigo_a_ejecutar],
                     input=input_data,
                     capture_output=True,
                     text=True,
@@ -272,7 +272,7 @@ def ejecutar_personalizado(envio: EnvioPersonalizado, user_id: str = Header(defa
                 codigo_a_ejecutar = f"{envio.codigo}\n\n{input_texto}"
             
             resultado = subprocess.run(
-                ["python", "-c", codigo_a_ejecutar],
+                [sys.executable, "-c", codigo_a_ejecutar],
                 input=input_texto,
                 capture_output=True,
                 text=True,

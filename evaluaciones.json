@@ -250,5 +250,602 @@
                 ]
             }
         ]
+    },
+    {
+        "titulo": "Semana 2: Entorno de Trabajo y Modularización",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 2: Entorno de Trabajo, Modularización y Rutas\n\n¡Felicidades por sobrevivir la primera semana! Ahora que dominas las bases de la construcción de naves, es momento de organizar el hangar y preparar tu entorno. Esta semana veremos conceptos clave para trabajar como un profesional. Aunque algunos de estos conceptos no se evalúan con código hoy, son vitales para tu viaje.\n\n---\n\n## 1. Guía de Estilo (PEP 8)\nEl código se lee mucho más a menudo de lo que se escribe. PEP 8 es la guía de estilo oficial de Python que nos ayuda a mantener un código limpio y legible.\n- **Indentación:** Usa siempre 4 espacios por nivel.\n- **Nombres de variables/funciones:** Usa `snake_case` (letras en minúscula separadas por guiones bajos, ej: `nivel_bateria`, `calcular_velocidad()`).\n- **Nombres de clases:** Usa `PascalCase` (cada palabra inicia con mayúscula, ej: `EstacionEspacial`).\n- **Líneas en blanco:** Usa líneas para separar funciones y hacer el código más aireado.\n\n---\n\n## 2. La Terminal\nLa terminal (o consola) es tu interfaz directa con la computadora central de la nave. En lugar de hacer clic en carpetas, escribes comandos.\n- `cd <carpeta>`: Cambia el directorio (Change Directory). Ej: `cd proyectos`\n- `ls` (Mac/Linux) o `dir` (Windows): Lista los archivos del directorio actual.\n- `python script.py`: Ejecuta tu archivo de Python.\n\n---\n\n## 3. Control de Versiones con Git\nGit es una máquina del tiempo para tu código. Te permite guardar el estado de tus archivos, crear \"ramas\" para probar cosas nuevas, y colaborar con otros pilotos.\n- `git init`: Inicia un nuevo repositorio.\n- `git add .`: Prepara todos los cambios para guardarse.\n- `git commit -m \"Mensaje\"`: Guarda los cambios permanentemente en el historial.\n- `git push`: Envía tus cambios a la base de datos central (GitHub).\n\n---\n\n## 4. Modularización\nEscribir todo el código en un solo archivo `main.py` es como meter todos los componentes de la nave en una sola caja. La **modularización** nos permite separar el código en distintos archivos (módulos) y conectarlos usando `import`.\n\nImagina que tienes un archivo llamado `armamento.py` con una función `disparar()`. En tu `main.py`, puedes usarla así:\n\n```python\n# Preparamos el archivo armamento.py para que el ejemplo funcione\nwith open(\"armamento.py\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"def disparar():\\n    return '¡Pium Pium!'\")\n\n# main.py\nimport armamento\n\nprint(armamento.disparar()) # Llama a la función del módulo\n```\n\nTambién puedes importar partes específicas con `from ... import ...`:\n```python\n# Preparamos el archivo armamento.py para que el ejemplo funcione\nwith open(\"armamento.py\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"def disparar():\\n    return '¡Pium Pium!'\")\n\nfrom armamento import disparar\n\nprint(disparar()) # Ahora no necesitas escribir 'armamento.'\n```\n\n---\n\n## 5. Manejo de Rutas (Paths)\nCuando trabajamos con archivos, necesitamos indicar su ubicación exacta. Usar rutas seguras es fundamental porque Windows usa contra-barras (`\\`) y Mac/Linux usan barras normales (`/`).\n\nEl módulo `os` tiene herramientas para esto. La más importante es `os.path.join()`, que une nombres de carpetas y archivos con el separador correcto automáticamente.\n\n```python\nimport os\n\nruta = os.path.join(\"sistema_solar\", \"tierra\", \"coordenadas.txt\")\n# Output en Windows: sistema_solar\\tierra\\coordenadas.txt\nprint(ruta)\n```\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Importando Módulos Auxiliares",
+                "objetivo": "En el hangar tenemos un módulo llamado `motores.py` que contiene una función `estado_motores()`. En tu archivo `main.py`, importa el módulo `motores` y llama a su función, imprimiendo el resultado en consola con `print()`.",
+                "nombre_archivo": "main.py",
+                "soporte": [
+                    {
+                        "nombre": "motores.py",
+                        "contenido": "def estado_motores():\n    return 'Motores de hipervelocidad calibrados y listos.'"
+                    }
+                ],
+                "casos_prueba": [
+                    {
+                        "input": "",
+                        "output": "Motores de hipervelocidad calibrados y listos."
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Importación Específica (from ... import)",
+                "objetivo": "Ahora usaremos el módulo `armamento.py`. Este módulo tiene una función llamada `activar_escudos(porcentaje)`. En lugar de importar todo el módulo, usa la sintaxis `from armamento import activar_escudos`. Luego llama a la función pasándole el número `100` y haz un `print()` del resultado devuelto.",
+                "nombre_archivo": "main.py",
+                "soporte": [
+                    {
+                        "nombre": "armamento.py",
+                        "contenido": "def activar_escudos(p):\n    return f'Escudos de plasma activados al {p}%.'"
+                    }
+                ],
+                "casos_prueba": [
+                    {
+                        "input": "",
+                        "output": "Escudos de plasma activados al 100%."
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Creando Rutas Seguras con os.path",
+                "objetivo": "Importa el módulo `os` integrado de Python. Tu tarea es imprimir en consola una ruta de archivo generada uniendo las siguientes tres partes usando `os.path.join()`: la carpeta `'datos'`, la subcarpeta `'mapas'` y el archivo `'sector_7.json'`. Recuerda que `os.path.join` acepta múltiples argumentos separados por coma.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "",
+                        "output": "datos\\mapas\\sector_7.json"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 3: Estructuras de Datos Avanzadas",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 3: Estructuras de Datos y Manejo de Información\n\nEn programación, organizar la información es tan importante como procesarla. Esta semana profundizaremos en las estructuras de datos que Python nos ofrece para resolver problemas complejos de forma elegante.\n\n---\n\n## 1. Tuplas y *Namedtuples*\nLas tuplas son colecciones **inmutables** y ordenadas. Una vez creadas, no pueden ser modificadas. Son más rápidas y seguras que las listas.\n\n**Desempaquetado y Operador `*`:**\nPodemos asignar los valores de una tupla a variables individuales en una sola línea.\n```python\ndatos = (\"Ana\", 25, \"Ingeniera\", \"Santiago\")\nnombre, edad, *resto = datos\n\nprint(nombre) # Ana\nprint(resto) # ['Ingeniera', 'Santiago']\n```\n\n***Namedtuples* (Tuplas Nombradas):**\nA veces, recordar el índice de un dato es confuso. Las `namedtuple` nos permiten acceder a los elementos por nombre, como si fueran objetos, pero manteniendo la inmutabilidad.\n```python\nfrom collections import namedtuple\n\n# Creamos el 'molde'\nPunto = namedtuple(\"Punto\", [\"x\", \"y\"])\n\n# Instanciamos\np1 = Punto(10, 20)\nprint(p1.x) # 10\n```\n\n---\n\n## 2. Pilas (*Stacks*) y Colas (*Queues*)\nDependiendo de cómo llega la información, a veces necesitamos procesarla en distinto orden.\n\n***Stacks* (LIFO - Last In, First Out):**\nEl último en entrar es el primero en salir (como una pila de platos). En Python, usamos listas normales con `append()` para agregar y `pop()` para sacar el último.\n```python\npila = []\npila.append(\"Tarea 1\")\npila.append(\"Tarea 2\")\nprint(pila.pop()) # Saca \"Tarea 2\"\n```\n\n**Colas (FIFO - First In, First Out):**\nEl primero en llegar es el primero en ser atendido (como una fila en el banco). Para esto, las listas son ineficientes. Usamos `deque` de la librería `collections`.\n```python\nfrom collections import deque\n\ncola = deque()\ncola.append(\"Cliente 1\")\ncola.append(\"Cliente 2\")\nprint(cola.popleft()) # Saca \"Cliente 1\"\n```\n\n---\n\n## 3. Diccionarios y *Defaultdicts*\nLos diccionarios almacenan pares de `clave: valor`. Son extremadamente rápidos para buscar datos.\n\n**Diccionarios por comprensión:**\nPuedes crear diccionarios de forma dinámica y compacta:\n```python\ncuadrados = {x: x**2 for x in range(1, 4)}\nprint(cuadrados) # {1: 1, 2: 4, 3: 9}\n```\n\n***Defaultdict*:**\nSi intentas acceder a una clave que no existe en un dict normal, obtienes un `KeyError`. Un `defaultdict` (de `collections`) asigna un valor por defecto automáticamente si la clave no existe.\n```python\nfrom collections import defaultdict\n\n# El valor por defecto será un int (0)\nconteo = defaultdict(int)\nconteo[\"manzanas\"] += 1 # No lanza error, inicia en 0 y suma 1\nprint(conteo[\"manzanas\"]) # 1\n```\n\n---\n\n## 4. Sets (Conjuntos)\nLos *sets* son colecciones sin orden y sin elementos duplicados. Son ideales para operaciones matemáticas de conjuntos.\n\n```python\nA = {1, 2, 3, 4}\nB = {3, 4, 5, 6}\n\nprint(A | B) # Unión: {1, 2, 3, 4, 5, 6}\nprint(A & B) # Intersección: {3, 4}\nprint(A - B) # Diferencia (Están en A pero no en B): {1, 2}\nprint(A ^ B) # Diferencia Simétrica (No están compartidos): {1, 2, 5, 6}\n```\n\n---\n\n## 5. Parámetros variables: `*args` y `**kwargs`\n¿Qué pasa si quieres crear una función, pero no sabes cuántos parámetros te van a pasar?\n\n`*args` (Argumentos Posicionales): Empaqueta los argumentos extra en una **tupla**.\n```python\ndef sumar_todos(*args):\n    # args es una tupla con todos los valores\n    return sum(args)\n\nprint(sumar_todos(1, 2, 3, 4)) # 10\n```\n\n`**kwargs` (Keyword Arguments): Empaqueta los argumentos con nombre en un **diccionario**.\n```python\ndef mostrar_info(**kwargs):\n    # kwargs es un diccionario\n    for clave, valor in kwargs.items():\n        print(f\"{clave}: {valor}\")\n\nmostrar_info(nombre=\"Ana\", rol=\"Admin\")\n```\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. El poder de Namedtuples",
+                "objetivo": "Importa `namedtuple` desde `collections`. Crea una namedtuple llamada `Nave` con los campos `'nombre'` y `'modelo'`. Luego, crea una función `crear_flota()` que retorne una instancia de esta tupla con los valores `'Apolo'` y `'Explorador'` respectivamente.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "n = crear_flota(); print(n.nombre, n.modelo, type(n).__name__)",
+                        "output": "Apolo Explorador Nave"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Orden de Llegada (Colas)",
+                "objetivo": "Crea una función llamada `atender_fila(clientes)`. El parámetro `clientes` será una lista normal de nombres. Dentro de la función, convierte esa lista en un `deque` (no olvides importarlo de `collections`). Simula atender al primer cliente usando el método adecuado y retorna el nombre del cliente atendido.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(atender_fila(['Juan', 'Ana', 'Pedro']))",
+                        "output": "Juan"
+                    },
+                    {
+                        "input": "print(atender_fila(['Zoe']))",
+                        "output": "Zoe"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Conteo a Prueba de Fallos (Defaultdict)",
+                "objetivo": "Importa `defaultdict` de `collections`. Crea una función `contar_letras(palabra)` que reciba un string. Usando un `defaultdict(int)`, cuenta cuántas veces aparece cada letra en la palabra. Retorna el diccionario (o defaultdict) resultante.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "res = contar_letras('banana'); print(res['a'], res['n'], res['b'])",
+                        "output": "3 2 1"
+                    },
+                    {
+                        "input": "res = contar_letras('xyz'); print(res['x'], res['z'], res['w'])",
+                        "output": "1 1 0"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Operaciones de Conjuntos",
+                "objetivo": "Crea una función llamada `analizar_permisos(grupo_a, grupo_b)`. Recibirás dos listas de permisos. Conviértelas a `set`. La función debe retornar una tupla con dos elementos: (1) un set con los permisos que tienen **ambos** grupos (intersección), y (2) un set con los permisos que **solo tiene el grupo A** (diferencia).",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "inter, diff = analizar_permisos(['leer', 'escribir'], ['leer', 'borrar']); print(sorted(list(inter)), sorted(list(diff)))",
+                        "output": "['leer'] ['escribir']"
+                    },
+                    {
+                        "input": "inter, diff = analizar_permisos(['admin'], ['user']); print(sorted(list(inter)), sorted(list(diff)))",
+                        "output": "[] ['admin']"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Argumentos Flexibles (*args)",
+                "objetivo": "Crea una función llamada `multiplicar_todos(*args)`. Esta función debe recibir cualquier cantidad de números como parámetros posicionales. Si no recibe argumentos, debe retornar `1`. Si recibe argumentos, debe multiplicarlos todos entre sí y retornar el resultado final.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(multiplicar_todos(2, 3, 4))",
+                        "output": "24"
+                    },
+                    {
+                        "input": "print(multiplicar_todos(5, 5))",
+                        "output": "25"
+                    },
+                    {
+                        "input": "print(multiplicar_todos(10))",
+                        "output": "10"
+                    },
+                    {
+                        "input": "print(multiplicar_todos())",
+                        "output": "1"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 4: OOP Avanzado",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 4: Programación Orientada a Objetos Avanzada\n\nYa sabes crear clases básicas. Ahora veremos las herramientas avanzadas que diferencian a un código funcional de una arquitectura robusta y escalable.\n\n---\n\n## 1. Herencia y `super()`\nLa **herencia** permite que una clase \"Hija\" reciba todos los atributos y métodos de una clase \"Padre\". Esto evita repetir código.\nSi la clase Hija necesita su propio `__init__`, usamos `super()` para no olvidar inicializar lo que requiere el Padre.\n\n```python\nclass Empleado:\n    def __init__(self, nombre):\n        self.nombre = nombre\n        self.empresa = \"TechCorp\"\n\nclass Desarrollador(Empleado):\n    def __init__(self, nombre, lenguaje):\n        # Llamamos al __init__ del Padre\n        super().__init__(nombre)\n        self.lenguaje = lenguaje\n\ndev = Desarrollador(\"Ana\", \"Python\")\nprint(dev.nombre, dev.empresa, dev.lenguaje) # Ana TechCorp Python\n```\n\n---\n\n## 2. Polimorfismo, *Duck Typing* y Métodos Mágicos\nEl **polimorfismo** significa \"muchas formas\". Diferentes clases pueden tener un método con el mismo nombre pero comportamiento distinto.\nEn Python, esto se complementa con el **Duck Typing** (\"Si camina como pato y hace cuac como pato, es un pato\"): a Python no le importa de qué clase exacta es un objeto, solo le importa si tiene los métodos necesarios.\n\nAdemás, Python permite el **Overloading de Operadores** mediante **Métodos Mágicos** (aquellos que empiezan y terminan con `__`).\n- `__str__(self)`: Define cómo se imprime el objeto para el usuario.\n- `__add__(self, otro)`: Define qué pasa si usas el símbolo `+` entre dos objetos.\n\n```python\nclass Billete:\n    def __init__(self, valor):\n        self.valor = valor\n        \n    def __add__(self, otro_billete):\n        return self.valor + otro_billete.valor\n        \n    def __str__(self):\n        return f\"Billete de ${self.valor}\"\n\nb1 = Billete(10)\nb2 = Billete(20)\nprint(b1) # Billete de $10\nprint(b1 + b2) # 30\n```\n\n---\n\n## 3. Multiherencia y MRO\nA diferencia de otros lenguajes, Python permite que una clase tenga múltiples clases Padres.\n\n```python\nclass Volador:\n    def volar(self): return \"Volando\"\n\nclass Nadador:\n    def nadar(self): return \"Nadando\"\n\nclass Pato(Volador, Nadador):\n    pass\n\ndonald = Pato()\nprint(donald.volar(), donald.nadar())\n```\n**Precaución:** Si ambos padres tienen un método con el mismo nombre, Python usa el **MRO (Method Resolution Order)** para decidir a quién llamar primero (busca de izquierda a derecha en los paréntesis).\n\n---\n\n## 4. Clases Abstractas (`ABC`)\nLas clases abstractas son \"plantillas incompletas\". Sirven como base, pero **no pueden ser instanciadas directamente**. Obligan a sus clases Hijas a implementar ciertos métodos usando el decorador `@abstractmethod`.\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass Enemigo(ABC):\n    @abstractmethod\n    def atacar(self):\n        pass # Obligamos a que cada enemigo defina cómo ataca\n\nclass Goblin(Enemigo):\n    def atacar(self):\n        return \"Golpe con garrote\"\n\n# e = Enemigo() # ¡Esto daría ERROR!\ng = Goblin() # Esto funciona perfecto\n```\n\n---\n\n## 5. Decoradores y `@property`\nUn decorador es una función que envuelve a otra función para modificar su comportamiento sin alterar su código interno (ej. `@abstractmethod`).\nEl decorador más usado en OOP es `@property`. Permite acceder a un método como si fuera un atributo, ocultando la complejidad (ideal para getters y setters).\n\n```python\nclass Cuenta:\n    def __init__(self, saldo_inicial):\n        self._saldo = saldo_inicial\n        \n    @property\n    def saldo(self):\n        # Actúa como un \"getter\"\n        return self._saldo\n        \n    @saldo.setter\n    def saldo(self, nuevo_saldo):\n        # Actúa como un \"setter\" con validación\n        if nuevo_saldo < 0:\n            print(\"El saldo no puede ser negativo\")\n        else:\n            self._saldo = nuevo_saldo\n\nc = Cuenta(100)\nprint(c.saldo) # 100 (Sin paréntesis)\nc.saldo = 200  # Usa el setter\nc.saldo = -50  # Lanza validación\n```\n\n---\n\n## 6. Diagrama de Clases (UML)\nAntes de programar toda esta complejidad, es vital **diseñar**. El Diagrama de Clases UML es un estándar visual para planificar tu arquitectura. Define cajas con 3 secciones: Nombre de la clase, Atributos y Métodos. Luego se conectan con flechas para indicar herencia o composición. ¡Recuerda siempre diagramar antes de teclear!\n\n![Ejemplo de Diagrama UML](/contenidos_img/semana4/UML_class_ejemplo.png)\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Aplicando Herencia y super()",
+                "objetivo": "Crea una clase `Vehiculo` con un `__init__` que reciba y asigne `marca`. Luego crea una clase `Auto` que herede de `Vehiculo`. Su `__init__` debe recibir `marca` y `ruedas`. Debes usar `super().__init__(marca)` para delegar la marca, y luego asignar `self.ruedas`. Finalmente, crea una función `probar_herencia()` que retorne una instancia de `Auto('Toyota', 4)`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "a = probar_herencia(); print(a.marca, a.ruedas)",
+                        "output": "Toyota 4"
+                    },
+                    {
+                        "input": "a = probar_herencia(); print(issubclass(Auto, Vehiculo))",
+                        "output": "True"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Métodos Mágicos (__add__ y __str__)",
+                "objetivo": "Crea una clase `Punto`. Su `__init__` recibe `x` e `y`. \n1. Define `__str__` para que retorne `'Punto(x, y)'` (ej. `'Punto(1, 2)'`).\n2. Define `__add__` para que sume las `x` y las `y` de dos Puntos, y **retorne un nuevo objeto Punto** con esos valores sumados.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "p1 = Punto(1, 2); p2 = Punto(3, 4); p3 = p1 + p2; print(p3.x, p3.y)",
+                        "output": "4 6"
+                    },
+                    {
+                        "input": "print(str(Punto(10, 20)))",
+                        "output": "Punto(10, 20)"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Resolviendo Multiherencia",
+                "objetivo": "Crea las clases `Guerrero` (con un método `atacar()` que retorne `'Ataque físico'`) y `Mago` (con un método `hechizo()` que retorne `'Bola de fuego'`). Luego crea la clase `Paladin` que herede de ambas (Guerrero, Mago) usando multiherencia. La clase `Paladin` no necesita métodos propios (usa `pass`).",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "p = Paladin(); print(p.atacar())",
+                        "output": "Ataque físico"
+                    },
+                    {
+                        "input": "p = Paladin(); print(p.hechizo())",
+                        "output": "Bola de fuego"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Imponiendo Reglas con ABC",
+                "objetivo": "Importa `ABC` y `abstractmethod` de la librería `abc`. Crea la clase abstracta `Figura(ABC)` con el método abstracto `area(self)`. Luego crea la clase `Cuadrado` que herede de `Figura`. El `__init__` de Cuadrado recibe `lado`. Implementa el método `area` en Cuadrado para que retorne `lado * lado`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "c = Cuadrado(4); print(c.area())",
+                        "output": "16"
+                    },
+                    {
+                        "input": "print(issubclass(Cuadrado, Figura))",
+                        "output": "True"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Propiedades Elegantes (@property)",
+                "objetivo": "Crea la clase `Termometro`. En el `__init__`, asigna `self._temperatura = 0`. \n1. Usa `@property` sobre un método `temperatura(self)` que retorne `self._temperatura`.\n2. Usa `@temperatura.setter` sobre un método `temperatura(self, valor)` que modifique el valor, **solo si el valor es mayor a -273**. Si es menor o igual, asigna exactamente `-273`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "t = Termometro(); t.temperatura = 25; print(t.temperatura)",
+                        "output": "25"
+                    },
+                    {
+                        "input": "t = Termometro(); t.temperatura = -300; print(t.temperatura)",
+                        "output": "-273"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 6: Excepciones e Iterables",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 6: Errores, Generadores y Nodos\n\nCuando los programas crecen, suceden cosas inesperadas. Aprenderemos a manejar esos errores elegantemente, a optimizar la memoria con iteradores y a construir nuestras propias estructuras de datos desde cero.\n\n---\n\n## 1. Excepciones: Cuando las cosas salen mal\nUn error de sintaxis ocurre cuando escribes mal el código. Una **excepción** ocurre durante la ejecución (en tiempo de ejecución) cuando algo lógicamente imposible sucede (ej. dividir por cero, abrir un archivo que no existe).\n\n![Jerarquía de Excepciones](/contenidos_img/semana6/jerarquia-excepciones.png)\n\nPython nos permite atrapar estos errores con el bloque `try-except`, evitando que nuestro programa \"crashee\".\n\n```python\ntry:\n    resultado = 10 / 0\nexcept ZeroDivisionError:\n    resultado = \"No se puede dividir por cero\"\nprint(resultado)\n```\n\n### El Flujo Completo: `try`, `except`, `else`, `finally`\n- `try`: Intenta ejecutar este bloque.\n- `except`: Si ocurre un error, haz esto.\n- `else`: Si **NO** hubo error, haz esto.\n- `finally`: Pase lo que pase (haya error o no), **siempre** ejecuta esto al final.\n\n---\n\n## 2. Levantando Excepciones (`raise`)\nTú también puedes (y debes) provocar errores intencionales cuando el usuario de tu código hace algo indebido.\n\n```python\ndef registrar_edad(edad):\n    if edad < 0:\n        raise ValueError(\"La edad no puede ser negativa\")\n    return \"Edad registrada\"\n\n# registrar_edad(-5) # Esto lanzará un Error en rojo\n```\n\n---\n\n## 3. Iterables y Generadores\nUn **Iterable** es cualquier objeto sobre el que puedes hacer un ciclo `for` (como listas, strings o diccionarios).\nSin embargo, las listas guardan todos sus datos en la memoria RAM. ¿Qué pasa si tienes una lista de 1 billón de números? Tu computador colapsa.\n\nPara eso existen los **Generadores**. Usan la palabra clave `yield` en lugar de `return`. Un generador produce **un valor a la vez**, pausando su ejecución, ahorrando muchísima memoria.\n\n```python\ndef generador_infinito():\n    numero = 0\n    while True:\n        yield numero\n        numero += 1\n\ngen = generador_infinito()\nprint(next(gen)) # 0\nprint(next(gen)) # 1\n# y así hasta el infinito sin colapsar la RAM\n```\n\n---\n\n## 4. Listas Ligadas (Linked Lists)\nEn Python, una lista normal `[]` guarda los elementos ordenados en bloques continuos de memoria. En una **Lista Ligada**, los elementos pueden estar en cualquier parte de la memoria, porque cada elemento (llamado **Nodo**) tiene dos cosas:\n1. Su valor.\n2. Un \"puntero\" (referencia) al siguiente nodo.\n\n![Estructura de un Nodo](/contenidos_img/semana6/node.png)\n\n![Lista Ligada Completa](/contenidos_img/semana6/linkedlist.png)\n\nPara construir una, solo necesitamos definir la clase Nodo y enlazarlos manualmente:\n```python\nclass Nodo:\n    def __init__(self, valor):\n        self.valor = valor\n        self.siguiente = None\n\nnodo1 = Nodo(10)\nnodo2 = Nodo(20)\nnodo1.siguiente = nodo2 # ¡Enlazados!\n```\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Atrápalo si puedes",
+                "objetivo": "Crea una función `dividir_seguro(a, b)`. Debes usar un bloque `try...except`. Si ocurre un `ZeroDivisionError`, la función debe retornar el string `'Error: División por cero'`. Si ocurre un `TypeError` (al intentar dividir letras, por ejemplo), debe retornar `'Error: Tipos inválidos'`. Si no hay error, retorna el resultado de la división.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(dividir_seguro(10, 2))",
+                        "output": "5.0"
+                    },
+                    {
+                        "input": "print(dividir_seguro(10, 0))",
+                        "output": "Error: División por cero"
+                    },
+                    {
+                        "input": "print(dividir_seguro(10, 'a'))",
+                        "output": "Error: Tipos inválidos"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Lanzando Excepciones (raise)",
+                "objetivo": "Crea una función `procesar_pago(monto)`. Si el `monto` es menor o igual a 0, debes levantar (**raise**) un `ValueError` con el mensaje exacto `'Monto inválido'`. Si es mayor a 0, retorna `'Pago procesado'`. (Deja que el error bloquee el programa, no uses try/except aquí).",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(procesar_pago(5000))",
+                        "output": "Pago procesado"
+                    },
+                    {
+                        "input": "try: procesar_pago(-100)\nexcept ValueError as e: print(e)",
+                        "output": "Monto inválido"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Cosechando Memoria con yield",
+                "objetivo": "Crea una función generadora llamada `pares_hasta(limite)`. Debe usar un ciclo y la palabra clave `yield` para producir todos los números pares **menores o iguales** al límite. Luego, crea un ciclo for (fuera de la función) que imprima cada número del generador si el límite es 6.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "for n in pares_hasta(6): print(n)",
+                        "output": "0\\n2\\n4\\n6"
+                    },
+                    {
+                        "input": "print(type(pares_hasta(10)).__name__)",
+                        "output": "generator"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Creando Nodos",
+                "objetivo": "Crea la clase `Nodo`. Su constructor debe recibir un `valor` y asignar `self.valor = valor` y `self.siguiente = None`. Luego, crea una función `enlazar_nodos()` que instancie tres nodos (con valores 1, 2 y 3 respectivamente), los enlace secuencialmente (el 1 apunta al 2, el 2 apunta al 3), y retorne el nodo número 1.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "cabeza = enlazar_nodos(); print(cabeza.valor, cabeza.siguiente.valor, cabeza.siguiente.siguiente.valor)",
+                        "output": "1 2 3"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 7: Programación Funcional",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 7: El Paradigma Funcional\n\nLa programación funcional es un estilo de programación donde evaluamos expresiones en lugar de ejecutar comandos. Nos enfocamos en *qué* queremos hacer, delegando el *cómo* a funciones internas de Python.\n\n---\n\n## 1. Funciones Puras e Inmutabilidad\nUna función pura es aquella que **siempre** retorna el mismo resultado para los mismos argumentos, y **no modifica** el estado externo (sin efectos secundarios o *side-effects*). En este paradigma, preferimos no modificar listas existentes, sino crear listas nuevas.\n\n![Pureza de Funciones](/contenidos_img/semana7/pureza.png)\n\n---\n\n## 2. Map, Filter y Funciones Lambda\nSon las estrellas de la programación funcional. Para usarlas eficientemente, nos apoyamos en funciones anónimas (`lambda`), que son funciones de una sola línea.\n\n`map(funcion, iterable)`: Transforma cada elemento aplicando la función.\n![Funcionamiento de Map](/contenidos_img/semana7/map.png)\n\n```python\nnumeros = [1, 2, 3, 4]\n# Usamos lambda x: x * 10\nmultiplicados = list(map(lambda x: x * 10, numeros))\nprint(multiplicados) # [10, 20, 30, 40]\n```\n\n`filter(funcion, iterable)`: Conserva solo los elementos donde la función retorne `True`.\n```python\npares = list(filter(lambda x: x % 2 == 0, numeros))\nprint(pares) # [2, 4]\n```\n\n---\n\n## 3. Reduce\nRequiere importarse desde `functools`. A diferencia de map que retorna múltiples valores, `reduce` toma dos valores, los combina, toma el resultado, lo combina con el siguiente, y \"reduce\" todo a un **único valor final**.\n\n![Funcionamiento de Reduce](/contenidos_img/semana7/reduce.png)\n\n```python\nfrom functools import reduce\n\n# Suma acumulativa\nsuma_total = reduce(lambda acumulador, valor: acumulador + valor, numeros)\nprint(suma_total) # 10\n```\n\n---\n\n## 4. Funciones Útiles sobre Iterables\nPython trae utilidades nativas súper rápidas:\n- `zip(listaA, listaB)`: Une elementos uno a uno como el cierre de un pantalón, creando tuplas `(a, b)`.\n- `enumerate(lista)`: Te da acceso automático al índice y al valor de un ciclo for `for indice, valor in enumerate(lista):`.\n- `all(iterable)`: Retorna True solo si **TODOS** los elementos son verdaderos.\n- `any(iterable)`: Retorna True si **AL MENOS UN** elemento es verdadero.\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Filtrando lo indeseado",
+                "objetivo": "Crea una función `obtener_impares(numeros)`. Usando `filter` y una función `lambda`, retorna una **lista** con los números que NO sean divisibles por 2 (impares).",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(obtener_impares([1, 2, 3, 4, 5]))",
+                        "output": "[1, 3, 5]"
+                    },
+                    {
+                        "input": "print(obtener_impares([2, 4, 6]))",
+                        "output": "[]"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Mapeando la realidad",
+                "objetivo": "Crea una función `cuadrados(numeros)`. Usando `map` y una `lambda`, retorna una **lista** donde cada número haya sido elevado a la potencia de 2.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(cuadrados([2, 4, 5]))",
+                        "output": "[4, 16, 25]"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Reduciendo a lo esencial",
+                "objetivo": "Crea una función `multiplicar_todo(numeros)`. Importa `reduce` desde `functools`. Usa `reduce` y una `lambda` para multiplicar todos los elementos de la lista consecutivamente. Retorna el número final.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(multiplicar_todo([2, 3, 4]))",
+                        "output": "24"
+                    },
+                    {
+                        "input": "print(multiplicar_todo([10, 5]))",
+                        "output": "50"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. El poder del Zip",
+                "objetivo": "Crea una función `crear_diccionario(claves, valores)`. Usa la función `zip` para emparejar ambas listas, y convierte el resultado directamente a un diccionario usando `dict()`. Retorna el diccionario.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(crear_diccionario(['a', 'b'], [1, 2]))",
+                        "output": "{'a': 1, 'b': 2}"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Todo o Nada",
+                "objetivo": "Crea una función `todos_positivos(numeros)`. Usa la función nativa `all()` junto con una comprensión de generadores (o un map) para verificar si **todos** los elementos de la lista son estrictamente mayores a cero. Retorna True o False.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(todos_positivos([1, 5, 8]))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(todos_positivos([2, -1, 4]))",
+                        "output": "False"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 8: Threading y Concurrencia",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 8: Threading (Hilos de Ejecución)\n\nA veces necesitas que tu programa haga varias cosas al mismo tiempo (ej. descargar un archivo en el fondo mientras el usuario interactúa con la interfaz). Para esto usamos **Threading**.\n\n---\n\n## 1. Concurrencia básica: `Thread`\nPor defecto, el código de Python corre en un único \"hilo\" principal (`MainThread`). Si una línea demora mucho, bloquea todo lo que viene después.\nCon el módulo `threading`, podemos lanzar misiones secundarias.\n\n```py\nimport threading\nimport time\n\ndef mision():\n    time.sleep(2)\n    print(\"Misión cumplida\")\n\n# 1. Crear el hilo, indicando la función como 'target' (SIN paréntesis)\nhilo = threading.Thread(target=mision)\n\n# 2. Iniciar el hilo\nhilo.start()\n\nprint(\"El programa principal continúa...\")\n# Output:\n# El programa principal continúa...\n# (2 segundos después)\n# Misión cumplida\n```\n\nSi la función requiere argumentos, se los pasamos en la tupla `args=()`.\n`threading.Thread(target=saludar, args=(\"Ana\",))`\n\n---\n\n## 2. Esperando a los hilos: `join()`\nSi el hilo principal (`MainThread`) termina, y necesitas que espere obligatoriamente a que un hilo secundario termine antes de cerrar el programa o continuar, usamos `join()`.\n\n```py\nhilo.start()\nhilo.join() # El hilo principal se pausa aquí hasta que 'hilo' acabe.\nprint(\"Esto se imprimirá después de la misión\")\n```\n\n---\n\n## 3. Condiciones de Carrera y el `Lock`\n¿Qué pasa si dos hilos intentan modificar la misma variable al mismo tiempo? (ej. restar saldo bancario). Se produce una \"Condición de Carrera\" y los datos se corrompen.\nPara evitarlo, usamos un **candado** (`Lock`). Cuando un hilo toma el candado, ningún otro hilo puede entrar a esa sección de código hasta que el primero lo suelte.\n\n```py\ncandado = threading.Lock()\nsaldo = 100\n\ndef retirar(monto):\n    global saldo\n    with candado: # Toma el candado automáticamente y lo suelta al terminar\n        nuevo_saldo = saldo - monto\n        time.sleep(0.1) # Simulamos latencia\n        saldo = nuevo_saldo\n```\n\n---\n\n## 4. Señales: `Event`\nA veces un hilo necesita esperar a que *ocurra algo* en el hilo principal antes de actuar. Para eso sirven las señales (`Event`).\n\n```py\nbandera = threading.Event()\n\ndef corredor():\n    print(\"Esperando la señal...\")\n    bandera.wait() # Se pausa hasta que bandera sea True\n    print(\"¡Corriendo!\")\n\n# En el hilo principal:\n# bandera.set() # Cambia a True y destraba al hilo pausado\n```\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Lanzando un Hilo",
+                "objetivo": "Crea una función llamada `lanzar_tarea()`. Adentro, importa el módulo `threading`. Crea un hilo que tenga como `target` a la función `print` y pásale como `args` la tupla `('Ejecutando en hilo', )`. Inicia el hilo usando `start()`. No es necesario que retornes nada.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "lanzar_tarea()",
+                        "output": "Ejecutando en hilo"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Esperando a los rezagados",
+                "objetivo": "Crea una función `ejecutar_y_esperar()`. Instancia un hilo `h` apuntando a cualquier función simple (ej. una lambda que haga un `print('X')`, o usa una función local vacía). Inicia el hilo con `h.start()` y luego fuérzalo a esperar con `h.join()`. Finalmente imprime `'Completado'`. El output final debe ser estrictamente `'Completado'` en su última línea.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "ejecutar_y_esperar()",
+                        "output": "Completado"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Protegiendo la Bóveda con Lock",
+                "objetivo": "Declara una variable global `contador = 0` y un `candado = threading.Lock()`. Crea una función `incrementar_seguro()`. Esta función debe adquirir el candado (usando `with candado:` o `.acquire()`/.`release()`), sumarle `1` al `contador`, y luego liberar el candado. Si se llama varias veces a la función, el contador debe subir sin corromperse.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "import threading\ncontador=0\ncandado=threading.Lock()\ndef incrementar_seguro():\n    global contador\n    with candado: contador+=1\nincrementar_seguro(); incrementar_seguro(); print(contador)",
+                        "output": "2"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Luz Verde (Events)",
+                "objetivo": "Importa `threading`. Crea una variable global `luz_verde = threading.Event()`. Crea una función `esperar_senal()` que invoque `luz_verde.wait()` y luego imprima `'Avanzando'`. Fuera de la función, el sistema de evaluación va a configurar el evento para comprobar tu código.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "import threading; luz_verde = threading.Event()\ndef esperar_senal():\n    luz_verde.wait(); print('Avanzando')\nt=threading.Thread(target=esperar_senal); t.start(); luz_verde.set(); t.join()",
+                        "output": "Avanzando"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 9: Interfaces Gráficas 1 (PyQt6)",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 9: Dando vida visual a tus programas (PyQt6)\n\nHasta ahora nuestros programas interactúan mediante texto negro en una consola. Con **PyQt6**, una de las librerías gráficas más poderosas del ecosistema Python, crearemos aplicaciones reales con ventanas, botones y colores.\n\n---\n\n## 1. El Loop de Eventos y el Modo de Evaluación\nUna aplicación gráfica típica necesita estar viva \"para siempre\" esperando a que el usuario haga clic o mueva el mouse. Esto se logra creando una `QApplication` e iniciando un bucle infinito llamado Loop de Eventos usando `app.exec()`.\n\n> [!WARNING]\n> **Modo de Evaluación Arquitectónico (ATENCIÓN)**\n> En esta plataforma (y en cualquier entorno de testing automatizado), si llamas a `app.exec()`, el programa se quedará en un bucle infinito bloqueando el servidor. Por eso, en los ejercicios de esta semana **NO DEBES** llamar a `app.exec()`. \n> \n> Tu objetivo será definir estrictamente **las clases** que heredan de PyQt6. El motor de BeyondQuest instanciará tu aplicación por detrás mágicamente y validará que la arquitectura (botones, layouts, señales) esté perfecta.\n\nPara que las celdas de ejemplo que verás a continuación puedan ejecutarse en tu navegador sin lanzar errores ni quedarse pegadas, verás que usamos un pequeño truco: instanciamos `QApplication` pero no llamamos a `exec()`.\n\n---\n\n## 2. El Widget Base y Sistema de Coordenadas\nEn PyQt6, todo es un \"Widget\". Las etiquetas son widgets, los botones son widgets, y la ventana misma es un widget base. Para empezar, heredamos de `QWidget`.\nLas coordenadas empiezan en la esquina superior izquierda `(0, 0)`.\n\n![Sistema de Coordenadas](/contenidos_img/semana9/PyQt-coordinates.png)\n\n```py\nimport sys\nfrom PyQt6.QtWidgets import QApplication, QWidget\n\n# TRUCO: Creamos la app en el fondo para que el código no dé error al ejecutarse\napp = QApplication.instance() or QApplication(sys.argv)\n\nclass MiVentana(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.setWindowTitle(\"Mi Primera App\")\n        self.setGeometry(100, 100, 400, 300) # x, y, ancho, alto\n\nv = MiVentana()\nprint(f\"Ventana creada con título: {v.windowTitle()}\")\n```\n\n---\n\n## 3. Componentes Internos y Layouts\nPara poner cosas dentro de una ventana (como etiquetas `QLabel` o botones `QPushButton`), podríamos usar coordenadas exactas (ej. `x=50, y=100`). Pero esto es una pesadilla si el usuario agranda o achica la ventana.\n\nPara eso usamos **Layouts** (Organizadores automáticos):\n- `QVBoxLayout`: Apila los widgets verticalmente de arriba hacia abajo.\n- `QHBoxLayout`: Apila los widgets horizontalmente de izquierda a derecha.\n\n![Layouts en acción](/contenidos_img/semana9/expl-layouts.png)\n\n```py\nimport sys\nfrom PyQt6.QtWidgets import QApplication, QWidget, QLabel, QPushButton, QVBoxLayout\n\napp = QApplication.instance() or QApplication(sys.argv)\n\nclass MenuBox(QWidget):\n    def __init__(self):\n        super().__init__()\n        \n        # 1. Crear widgets (etiqueta y botón)\n        self.etiqueta = QLabel(\"Bienvenido al Sistema\")\n        self.boton = QPushButton(\"Entrar\")\n        \n        # 2. Crear Layout y agregarle los widgets\n        layout = QVBoxLayout()\n        layout.addWidget(self.etiqueta)\n        layout.addWidget(self.boton)\n        \n        # 3. Asignar el layout a la ventana principal\n        self.setLayout(layout)\n\nmenu = MenuBox()\nprint(f\"Layout creado con {menu.layout().count()} elementos dentro.\")\n```\n\n---\n\n## 4. Eventos y Señales (Signals/Slots)\n¿Cómo hacemos que el botón \"Entrar\" haga algo cuando le hacen clic? En PyQt6, los componentes emiten **Señales** (como un grito en el vacío) y nosotros las conectamos a **Slots** (que son simplemente funciones de Python que reaccionan a ese grito).\n\n![Ventana con botón](/contenidos_img/semana9/PyQt-window-button.png)\n\n```py\nimport sys\nfrom PyQt6.QtWidgets import QApplication, QWidget, QPushButton\n\napp = QApplication.instance() or QApplication(sys.argv)\n\nclass InterfazInteractiva(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.boton = QPushButton(\"¡Presióname!\")\n        \n        # Conectamos la señal 'clicked' a nuestra función\n        # OJO: pasamos el nombre de la función, sin los paréntesis ()\n        self.boton.clicked.connect(self.imprimir_saludo)\n        \n    def imprimir_saludo(self):\n        print(\"¡El botón fue presionado exitosamente!\")\n\ninterfaz = InterfazInteractiva()\n# Simulamos un click por código para probarlo:\ninterfaz.boton.click()\n```\n\n---\n\n## 5. Arquitectura Front/Back (Desacoplamiento)\nPara que un programa sea escalable y profesional, la interfaz gráfica (Frontend) nunca debe procesar cosas pesadas. No queremos que la pantalla se congele mientras calculas bases de datos.\n\nFrontend y Backend se comunican mediante **Señales Personalizadas** (`pyqtSignal`). Para crear una señal, tu clase debe heredar obligatoriamente de `QObject`.\n\n![Arquitectura Front/Back](/contenidos_img/semana9/gui-flowchart.png)\n\n```py\nimport sys\nfrom PyQt6.QtCore import QObject, pyqtSignal\n\nclass MiBackend(QObject):\n    # Definimos la señal FUERA del __init__ (como atributo de clase)\n    aviso_carga_lista = pyqtSignal(str)\n    \n    def cargar_datos(self):\n        print(\"Backend procesando datos pesados...\")\n        # Al terminar, emitimos la señal y mandamos un string\n        self.aviso_carga_lista.emit(\"Carga exitosa al 100%\")\n\ndef receptor(mensaje):\n    print(f\"El Frontend escuchó el mensaje: {mensaje}\")\n\nback = MiBackend()\nback.aviso_carga_lista.connect(receptor)\nback.cargar_datos()\n```\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Los Cimientos de la Ventana",
+                "objetivo": "Importa `QWidget` de `PyQt6.QtWidgets`. Crea la clase `VentanaPrincipal` que herede de `QWidget`. En su constructor, llama obligatoriamente al `super().__init__()` y configura el título de la ventana como `'Dashboard'` usando el método `setWindowTitle`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "from PyQt6.QtWidgets import QApplication; app = QApplication.instance() or QApplication([]); v = VentanaPrincipal(); print(v.windowTitle())",
+                        "output": "Dashboard"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Apilando Elementos (Layouts)",
+                "objetivo": "Importa `QWidget`, `QLabel` y `QVBoxLayout` de `PyQt6.QtWidgets`. Crea la clase `Formulario(QWidget)`. En su constructor, instancia un `QVBoxLayout`. Crea dos etiquetas (`QLabel`) con los textos `'Nombre:'` y `'Apellido:'`. Agrega ambas etiquetas al layout, y finalmente asigna el layout a la clase usando `self.setLayout()`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "from PyQt6.QtWidgets import QApplication; app = QApplication.instance() or QApplication([]); f = Formulario(); print(f.layout().count())",
+                        "output": "2"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Conectando los Cables (Eventos)",
+                "objetivo": "Importa `QWidget` y `QPushButton` de `PyQt6.QtWidgets`. Crea la clase `PanelControl(QWidget)`. En el constructor, crea un botón `self.btn = QPushButton('Click')`. Crea también un método en la misma clase llamado `accion(self)` que imprima exactamente `'Boton presionado'`. Finalmente, en el `__init__`, **conecta** la señal `clicked` de tu botón al método `accion`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "from PyQt6.QtWidgets import QApplication; app = QApplication.instance() or QApplication([]); p = PanelControl(); p.btn.click()",
+                        "output": "Boton presionado"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Creando nuestro propio Backend",
+                "objetivo": "Importa `QObject` y `pyqtSignal` desde `PyQt6.QtCore`. Crea una clase llamada `Procesador` que herede de `QObject`. \n1. Define una señal personalizada llamada `notificacion` como atributo de clase (fuera del `__init__`), que transmita un `str` (un string).\n2. Crea un método `ejecutar(self)` que emita tu señal pasando el string `'Terminado'`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "from PyQt6.QtWidgets import QApplication; app = QApplication.instance() or QApplication([]); p = Procesador(); p.notificacion.connect(lambda txt: print(txt)); p.ejecutar()",
+                        "output": "Terminado"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 15: Tópicos Avanzados",
+        "tipo": "Sets",
+        "contenido": "\n# Semana 15: Herramientas de Nivel Profesional\n\nHas superado los fundamentos. Para este cierre magistral veremos cuatro tópicos avanzados que utilizan los ingenieros de software y científicos de datos todos los días en la vida real.\n\n---\n\n## 1. Expresiones Regulares (Regex)\nLas expresiones regulares son \"patrones mágicos\" que te permiten buscar, validar o extraer texto específico dentro de grandes cantidades de datos. En Python se utiliza el módulo nativo `re`.\n\n```py\nimport re\n\ntexto = \"Mi correo es usuario@mail.com y el tuyo admin@empresa.org\"\n# Buscamos el patrón: [letras/números] @ [letras/números] . [letras]\ncorreos = re.findall(r\"[\\w\\.-]+@[\\w\\.-]+\\.\\w+\", texto)\nprint(correos) # ['usuario@mail.com', 'admin@empresa.org']\n```\n- `re.match()`: Revisa si el texto *comienza* cumpliendo el patrón.\n- `re.search()`: Busca la primera aparición en cualquier parte del texto.\n- `re.sub()`: Reemplaza las apariciones por otro texto.\n\n---\n\n## 2. Grafos y Representación\nUn grafo es una estructura de datos matemática formada por **Nodos** (vértices) conectados por **Aristas** (caminos). Sirve para representar amistades en Facebook, rutas de Google Maps o conexiones de servidores.\n\nLa forma más común y rápida de representarlos en Python es mediante **Listas de Adyacencia** usando diccionarios:\n\n```py\n# Un diccionario donde la clave es el nodo y el valor es la lista de vecinos\ngrafo_amistades = {\n    \"Ana\": [\"Juan\", \"Pedro\"],\n    \"Juan\": [\"Ana\", \"Maria\"],\n    \"Pedro\": [\"Ana\"],\n    \"Maria\": [\"Juan\"]\n}\nprint(f\"Los amigos de Juan son: {grafo_amistades['Juan']}\")\n```\n\n---\n\n## 3. Algoritmos de Búsqueda (BFS y DFS)\nTeniendo un grafo, necesitamos algoritmos para explorarlo.\n1. **BFS (Búsqueda en Anchura):** Explora por \"anillos\". Primero los vecinos directos, luego los vecinos de los vecinos. Utiliza una **Cola (Queue)**. Útil para buscar el \"camino más corto\".\n2. **DFS (Búsqueda en Profundidad):** Explora hasta el fondo de un camino antes de regresar. Utiliza una **Pila (Stack)** o recursión. Útil para resolver laberintos.\n\n```py\n# BFS Básico\nfrom collections import deque\ndef bfs(grafo, inicio):\n    visitados = []\n    cola = deque([inicio])\n    \n    while cola:\n        nodo = cola.popleft() # Sacamos el primero (Queue/BFS)\n        if nodo not in visitados:\n            visitados.append(nodo)\n            cola.extend(grafo[nodo])\n            \n    return visitados\n```\n\n---\n\n## 4. Ciencia de Datos: NumPy y Pandas\nPython es el rey del análisis de datos. \n- **NumPy:** Permite manejar Arrays multidimensionales gigantescos. Es miles de veces más rápido que las listas de Python gracias al `Broadcasting` (matemática directa).\n- **Pandas:** Permite manejar hojas de cálculo o tablas llamadas `DataFrames`.\n\n```py\nimport numpy as np\nimport pandas as pd\n\n# 1. NumPy Broadcasting (Multiplicar cada elemento sin ciclo for)\narreglo = np.array([1, 2, 3])\nprint(arreglo * 10) # Output: [10 20 30]\n\n# 2. Pandas DataFrame (Tablas)\ndiccionario = {\n    \"Nombre\": [\"Ana\", \"Pedro\", \"Juan\"],\n    \"Edad\": [25, 30, 22]\n}\ndf = pd.DataFrame(diccionario)\nprint(df) # Imprime una tabla alineada perfecta\n```\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. El Vigilante de Emails",
+                "objetivo": "Importa el módulo `re`. Escribe la función `validar_email(correo)`. Debe usar `re.match` o `re.search` con el patrón `r\"^[\\w\\.-]+@[\\w\\.-]+\\.\\w+$\"` para validar el correo entregado. Si es válido, la función debe retornar `True`, y si no, `False`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(validar_email('alumno@uc.cl'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(validar_email('alumnouc.cl'))",
+                        "output": "False"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Trazando el Mapa (Grafos)",
+                "objetivo": "Crea la función `crear_grafo()`. Dentro, crea y retorna un diccionario que represente un grafo de ciudades usando 'Listas de Adyacencia'. \nLas conexiones son:\n- `'Santiago'` conecta con `'Valparaiso'` y `'Rancagua'`.\n- `'Valparaiso'` conecta con `'Santiago'`.\n- `'Rancagua'` conecta con `'Santiago'`.\nUsa strings exactos y listas.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "g = crear_grafo(); print(sorted(g['Santiago']), sorted(g['Valparaiso']))",
+                        "output": "['Rancagua', 'Valparaiso'] ['Santiago']"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Explorador de Laberintos (DFS)",
+                "objetivo": "Escribe una función `dfs_iterativo(grafo, inicio)` que implemente el algoritmo de Búsqueda en Profundidad usando una lista como Pila (`pop()`). El grafo recibido es un diccionario de listas de adyacencia. Tu algoritmo debe devolver la lista de nodos `visitados` en el orden en que los descubre.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "grafo = {'A':['B','C'], 'B':['D'], 'C':[], 'D':[]}; res = dfs_iterativo(grafo, 'A'); print(res)",
+                        "output": "['A', 'C', 'B', 'D']"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Multiplicación Masiva (NumPy)",
+                "objetivo": "Importa `numpy as np`. Crea la función `potenciar_arreglo(lista_normal)`. Esta función debe convertir la lista nativa de Python que reciba en un `np.array`, elevar todos los elementos de ese array al **cuadrado** usando el operador `**` directamente sobre el array (magia del Broadcasting), y luego retornar ese nuevo array.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "res = potenciar_arreglo([1, 2, 3, 4]); print(res.tolist())",
+                        "output": "[1, 4, 9, 16]"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. El Contador de Datos (Pandas)",
+                "objetivo": "Importa `pandas as pd`. Crea la función `crear_tabla(diccionario)`. La función recibirá un diccionario normal. Debes transformarlo en un `DataFrame` de Pandas y retornarlo directamente. Tu función no debe imprimir nada, solo retornar la tabla `df`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "res = crear_tabla({'x':[1,2], 'y':[3,4]}); print(res.shape)",
+                        "output": "(2, 2)"
+                    }
+                ]
+            }
+        ]
     }
 ]

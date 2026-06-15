@@ -45,7 +45,13 @@ def normalizar_esquema_evaluaciones(evals):
 
 def leer_evaluaciones(user_id="default"):
     if not supabase:
-        return []
+        try:
+            default_evals = get_default_evaluaciones()
+            evals = json.loads(default_evals)
+            return normalizar_esquema_evaluaciones(evals)
+        except Exception as e:
+            print(f"Error leyendo evaluaciones locales: {e}")
+            return []
     
     try:
         response = supabase.table('user_data').select('evaluaciones').eq('user_id', user_id).execute()
@@ -82,10 +88,18 @@ def leer_evaluaciones(user_id="default"):
     return json.loads(default_evals_str)
 
 def guardar_evaluaciones(datos, user_id="default", user_email=""):
+    datos_normalizados = normalizar_esquema_evaluaciones(datos)
+    
     if not supabase:
+        # Fallback local para desarrollo si es el usuario default o administrador local
+        if user_id == "default" or user_email == "benjaquijada57@gmail.com":
+            try:
+                with open(ARCHIVO_JSON, "w", encoding="utf-8") as f:
+                    json.dump(datos_normalizados, f, indent=4, ensure_ascii=False)
+            except Exception as e:
+                print(f"Error guardando evaluaciones localmente: {e}")
         return
         
-    datos_normalizados = normalizar_esquema_evaluaciones(datos)
     evals_str = json.dumps(datos_normalizados, ensure_ascii=False)
     
     try:
@@ -110,7 +124,11 @@ def guardar_evaluaciones(datos, user_id="default", user_email=""):
 
 def leer_codigo_guardado(user_id="default"):
     if not supabase:
-        return {}
+        try:
+            default_codigo = get_default_codigo()
+            return json.loads(default_codigo)
+        except Exception:
+            return {}
         
     try:
         response = supabase.table('user_data').select('codigo_guardado').eq('user_id', user_id).execute()
@@ -125,6 +143,11 @@ def leer_codigo_guardado(user_id="default"):
 
 def escribir_codigo_guardado(datos, user_id="default"):
     if not supabase:
+        try:
+            with open(ARCHIVO_CODIGO, "w", encoding="utf-8") as f:
+                json.dump(datos, f, indent=4, ensure_ascii=False)
+        except Exception as e:
+            print(f"Error guardando código localmente: {e}")
         return
         
     codigo_str = json.dumps(datos, ensure_ascii=False)
