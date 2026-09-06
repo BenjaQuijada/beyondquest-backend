@@ -2,7 +2,7 @@
     {
         "titulo": "Semana 1: Introducción a OOP y Archivos",
         "tipo": "Sets",
-        "contenido": "\n# Semana 1: Fundamentos y Arquitectura Orbital Avanzada\n\nBienvenido a tu primera semana de entrenamiento en BeyondQuest. Para sobrevivir en los sistemas estelares, necesitas dominar no solo la sintaxis básica, sino también el pensamiento estructurado, la Programación Orientada a Objetos (OOP) y la persistencia de datos.\n\nA continuación, encontrarás un manual exhaustivo que cubre desde cero todos los conceptos necesarios para superar las pruebas de esta semana. Lee cada sección con cuidado.\n\n---\n\n## 1. Tipos de Datos y Operaciones Básicas\n\nToda la información del universo puede reducirse a tipos de datos fundamentales. En Python, contamos con los siguientes:\n\n### Tipos Primitivos\n- **Enteros (`int`)**: Números sin parte decimal. Sirven para contar naves o misiles. Ejemplo: `cantidad = 5`.\n- **Flotantes (`float`)**: Números con decimales. Útiles para cálculos de trayectoria. Ejemplo: `pi = 3.14159`.\n- **Cadenas de texto (`str`)**: Para almacenar nombres o mensajes. Se encierran en comillas simples o dobles. Ejemplo: `nombre = \"Apolo\"`.\n- **Booleanos (`bool`)**: Verdadero o Falso. Deciden estados lógicos. Ejemplo: `motor_encendido = True`.\n\n### Estructuras de Datos Avanzadas\nPara almacenar conjuntos de información, utilizamos:\n\n#### 1. Listas (`list`)\nColecciones mutables y ordenadas de elementos. Permiten agregar, modificar y eliminar datos.\n\n```python\nnaves = [\"Apolo\", \"Viper\", \"Ghost\"]\nnaves.append(\"X-Wing\") # Agrega al final\nprint(naves[0]) # Output: Apolo\n```\n\n#### 2. Tuplas (`tuple`)\nColecciones **inmutables** y ordenadas. Una vez creadas, no se pueden modificar. Son más rápidas y seguras cuando sabes que la información no debe cambiar (como las coordenadas de un planeta).\n\n```python\ncoordenadas = (45.5, -12.3, 89.0)\n# coordenadas[0] = 50.0  <- Esto daría un TypeError\n```\n\n#### 3. Diccionarios (`dict`)\nAlmacenan información en pares **clave-valor**. Son extremadamente útiles para mapear propiedades de una entidad, como los atributos de una nave.\n\n```python\nnave = {\n    \"nombre\": \"Apolo\",\n    \"tipo\": \"Explorador\",\n    \"energia\": 100\n}\n\nprint(nave[\"nombre\"]) # Output: Apolo\nnave[\"energia\"] -= 10 # Modificando el valor\n```\n\n> [!TIP]\n> Los diccionarios son geniales para agrupar datos, pero si además necesitas que esos datos realicen **acciones** (comportamientos), los diccionarios se quedan cortos. Ahí es donde entra la Programación Orientada a Objetos.\n\n---\n\n## 2. Funciones: Automatizando Procedimientos\n\nCuando repites un bloque de código muchas veces, lo ideal es empaquetarlo en una **función**. Las funciones pueden recibir datos de entrada (parámetros) y devolver un resultado (retorno).\n\n```python\ndef calcular_combustible(distancia, peso):\n    consumo = distancia * peso * 0.5\n    return consumo\n\ncombustible_necesario = calcular_combustible(100, 2)\n```\n\n### Parámetros por Defecto\nPython permite asignar un valor por defecto a un parámetro. Si al llamar la función no proporcionas ese dato, usará el valor predeterminado.\n\n```python\ndef configurar_motor(potencia, tipo=\"Combustión\"):\n    print(f\"Motor {tipo} configurado al {potencia}%\")\n\nconfigurar_motor(80) # Usa \"Combustión\" por defecto\nconfigurar_motor(100, \"Antimateria\") # Sobrescribe el valor por defecto\n```\n\n---\n\n## 3. El Salto a Clases y Objetos (OOP)\n\nLa Programación Orientada a Objetos nos permite crear \"moldes\" (Clases) a partir de los cuales construimos entidades individuales (Objetos o Instancias). Los objetos agrupan **estado** (atributos/variables) y **comportamiento** (métodos/funciones).\n\n### La Clase y el Constructor `__init__`\nPara definir un molde, usamos la palabra clave `class`. El método `__init__` (rodeado por doble guion bajo) es el **constructor**, la función que se ejecuta automáticamente cuando \"nace\" un objeto.\n\n```python\nclass Droide:\n    def __init__(self, modelo):\n        self.modelo = modelo\n        self.bateria = 100\n        \n# Creando instancias (objetos)\nr2 = Droide(\"Astromecánico\")\nprint(r2.modelo) # Output: Astromecánico\nprint(r2.bateria) # Output: 100\n```\n\n> [!SCIENCE]\n> **El parámetro `self`:** Hace referencia a la *instancia actual* que se está creando o utilizando. Es la forma en la que el objeto se \"apunta a sí mismo\" para acceder a sus propios atributos (`self.modelo`) y métodos. Siempre debe ser el primer parámetro en los métodos de una clase.\n\n---\n\n## 4. Variables de Clase vs Variables de Instancia\n\n- **Variables de Instancia:** Definidas dentro de métodos (usualmente `__init__`) y precedidas por `self.`. Son únicas y exclusivas para cada objeto. Si modificas la `self.energia` de una nave, no afecta a la energía de las demás.\n- **Variables de Clase:** Se definen directamente bajo la declaración `class`, fuera de cualquier método. **Son compartidas por TODAS las instancias de esa clase**.\n\n```python\nclass EstacionEspacial:\n    estaciones_construidas = 0 # Variable de CLASE (Compartida)\n    \n    def __init__(self, nombre):\n        self.nombre = nombre # Variable de INSTANCIA (Única por objeto)\n        EstacionEspacial.estaciones_construidas += 1\n```\n\n<details>\n<summary>💡 ¿Cómo acceder a la variable de clase? (Haz clic aquí para expandir)</summary>\nPuedes acceder usando el nombre de la clase misma (ej. `EstacionEspacial.estaciones_construidas`) o mediante la instancia (ej. `mi_estacion.estaciones_construidas`), pero para modificarla de forma global siempre usa el nombre de la clase.\n</details>\n\n---\n\n## 5. Escudos Arriba: Encapsulamiento\n\nEn programación, no queremos que otros programadores (o nosotros mismos por error) modifiquen directamente variables críticas. Por ejemplo, nadie debería hacer `nave.energia = 9999` saltándose las reglas del juego.\n\n### La Convención del Guion Bajo (`_`)\nA diferencia de lenguajes como Java o C++, Python no tiene variables \"estrictamente privadas\" a nivel de compilador. En su lugar, usamos el **encapsulamiento por convención**: Si nombras a un atributo con un guion bajo inicial (ej. `_energia`), le estás gritando al mundo: *\"Este atributo es de uso interno, no lo toques desde afuera\"*.\n\nPara interactuar de forma segura con estos atributos protegidos, creamos **métodos**.\n\n```python\nclass Bateria:\n    def __init__(self):\n        self._carga = 0  # Atributo \"protegido\"\n        \n    def recargar(self, cantidad):\n        self._carga += cantidad\n        if self._carga > 100:\n            self._carga = 100\n            \n    def obtener_carga(self):\n        return self._carga\n```\n\n> [!WARNING]\n> Recuerda: En Python, el guion bajo `_` es una **convención**. No prohíbe el acceso a nivel de máquina, pero usar directamente `mi_objeto._carga` fuera de la clase es una pésima práctica (bad smell).\n\n---\n\n## 6. Persistencia de Datos y Manejo de Archivos (I/O)\n\nAl apagar el programa, toda la memoria RAM se limpia y tus objetos desaparecen. Para evitarlo, escribimos información en el disco duro.\n\nPython provee la función `open(ruta, modo)` para trabajar con archivos:\n- Modo `'r'` (Read): Solo lectura (falla si el archivo no existe).\n- Modo `'w'` (Write): Escribe desde cero. **Sobrescribe** todo el archivo, borrando el contenido anterior.\n- Modo `'a'` (Append): Agrega contenido al final del archivo sin borrar lo que ya existía.\n\n### Context Managers (`with`)\nSiempre debes cerrar un archivo después de abrirlo (`archivo.close()`). Para evitar olvidar esto, Python tiene el bloque `with`. Cuando el bloque de código dentro del `with` termina (por éxito o por error), Python cierra el archivo automáticamente.\n\n```python\n# Modo Write (sobrescribe)\nwith open(\"reporte.txt\", \"w\") as archivo:\n    archivo.write(\"Este es un nuevo reporte.\\n\")\n\n# Modo Append (agrega al final)\nwith open(\"reporte.txt\", \"a\") as archivo:\n    archivo.write(\"Agregando una nueva línea.\\n\")\n```\n\nNota: Es muy importante incluir saltos de línea explícitos (`\\n`) al escribir, ya que `write()` no los agrega por ti.\n",
+        "contenido": "\n# Semana 1: Fundamentos y Arquitectura Orbital Avanzada\n\nBienvenido a tu primera semana de entrenamiento en BeyondQuest. Para sobrevivir en los sistemas estelares, necesitas dominar no solo la sintaxis básica, sino también el pensamiento estructurado, la Programación Orientada a Objetos (OOP) y la persistencia de datos.\n\nA continuación, encontrarás un manual exhaustivo que cubre desde cero todos los conceptos necesarios para superar las pruebas de esta semana. Lee cada sección con cuidado.\n\n---\n\n## 1. Tipos de Datos y Operaciones Básicas\n\nToda la información del universo puede reducirse a tipos de datos fundamentales. En Python, contamos con los siguientes:\n\n### Tipos Primitivos\n- **Enteros (`int`)**: Números sin parte decimal. Sirven para contar naves o misiles. Ejemplo: `cantidad = 5`.\n- **Flotantes (`float`)**: Números con decimales. Útiles para cálculos de trayectoria. Ejemplo: `pi = 3.14159`.\n- **Cadenas de texto (`str`)**: Para almacenar nombres o mensajes. Se encierran en comillas simples o dobles. Ejemplo: `nombre = \"Apolo\"`.\n- **Booleanos (`bool`)**: Verdadero o Falso. Deciden estados lógicos. Ejemplo: `motor_encendido = True`.\n\n### Estructuras de Datos Avanzadas\nPara almacenar conjuntos de información, utilizamos:\n\n#### 1. Listas (`list`)\nColecciones mutables y ordenadas de elementos. Permiten agregar, modificar y eliminar datos.\n\n```python\nnaves = [\"Apolo\", \"Viper\", \"Ghost\"]\nnaves.append(\"X-Wing\") # Agrega al final\nprint(naves[0]) # Output: Apolo\n```\n\n#### 2. Tuplas (`tuple`)\nColecciones **inmutables** y ordenadas. Una vez creadas, no se pueden modificar. Son más rápidas y seguras cuando sabes que la información no debe cambiar (como las coordenadas de un planeta).\n\n```python\ncoordenadas = (45.5, -12.3, 89.0)\n# coordenadas[0] = 50.0  <- Esto daría un TypeError\n```\n\n#### 3. Diccionarios (`dict`)\nAlmacenan información en pares **clave-valor**. Son extremadamente útiles para mapear propiedades de una entidad, como los atributos de una nave.\n\n```python\nnave = {\n    \"nombre\": \"Apolo\",\n    \"tipo\": \"Explorador\",\n    \"energia\": 100\n}\n\nprint(nave[\"nombre\"]) # Output: Apolo\nnave[\"energia\"] -= 10 # Modificando el valor\n```\n\n> [!TIP]\n> Los diccionarios son geniales para agrupar datos, pero si además necesitas que esos datos realicen **acciones** (comportamientos), los diccionarios se quedan cortos. Ahí es donde entra la Programación Orientada a Objetos.\n\n---\n\n## 2. Funciones: Automatizando Procedimientos\n\nCuando repites un bloque de código muchas veces, lo ideal es empaquetarlo en una **función**. Las funciones pueden recibir datos de entrada (parámetros) y devolver un resultado (retorno).\n\n```python\ndef calcular_combustible(distancia, peso):\n    consumo = distancia * peso * 0.5\n    return consumo\n\ncombustible_necesario = calcular_combustible(100, 2)\n```\n\n### Parámetros por Defecto\nPython permite asignar un valor por defecto a un parámetro. Si al llamar la función no proporcionas ese dato, usará el valor predeterminado.\n\n```python\ndef configurar_motor(potencia, tipo=\"Combustión\"):\n    print(f\"Motor {tipo} configurado al {potencia}%\")\n\nconfigurar_motor(80) # Usa \"Combustión\" por defecto\nconfigurar_motor(100, \"Antimateria\") # Sobrescribe el valor por defecto\n```\n\n---\n\n## 3. El Salto a Clases y Objetos (OOP)\n\nLa Programación Orientada a Objetos nos permite crear \"moldes\" (Clases) a partir de los cuales construimos entidades individuales (Objetos o Instancias). Los objetos agrupan **estado** (atributos/variables) y **comportamiento** (métodos/funciones).\n\n### La Clase y el Constructor `__init__`\nPara definir un molde, usamos la palabra clave `class`. El método `__init__` (rodeado por doble guion bajo) es el **constructor**, la función que se ejecuta automáticamente cuando \"nace\" un objeto.\n\n```python\nclass Droide:\n    def __init__(self, modelo):\n        self.modelo = modelo\n        self.bateria = 100\n        \n# Creando instancias (objetos)\nr2 = Droide(\"Astromecánico\")\nprint(r2.modelo) # Output: Astromecánico\nprint(r2.bateria) # Output: 100\n```\n\n> [!SCIENCE]\n> **El parámetro `self`:** Hace referencia a la *instancia actual* que se está creando o utilizando. Es la forma en la que el objeto se \"apunta a sí mismo\" para acceder a sus propios atributos (`self.modelo`) y métodos. Siempre debe ser el primer parámetro en los métodos de una clase.\n\n---\n\n## 4. Variables de Clase vs Variables de Instancia\n\n- **Variables de Instancia:** Definidas dentro de métodos (usualmente `__init__`) y precedidas por `self.`. Son únicas y exclusivas para cada objeto. Si modificas la `self.energia` de una nave, no afecta a la energía de las demás.\n- **Variables de Clase:** Se definen directamente bajo la declaración `class`, fuera de cualquier método. **Son compartidas por TODAS las instancias de esa clase**.\n\n```python\nclass EstacionEspacial:\n    estaciones_construidas = 0 # Variable de CLASE (Compartida)\n    \n    def __init__(self, nombre):\n        self.nombre = nombre # Variable de INSTANCIA (Única por objeto)\n        EstacionEspacial.estaciones_construidas += 1\n```\n\n<details>\n<summary>💡 ¿Cómo acceder a la variable de clase? (Haz clic aquí para expandir)</summary>\nPuedes acceder usando el nombre de la clase misma (ej. `EstacionEspacial.estaciones_construidas`) o mediante la instancia (ej. `mi_estacion.estaciones_construidas`), pero para modificarla de forma global siempre usa el nombre de la clase.\n</details>\n\n---\n\n## 5. Escudos Arriba: Encapsulamiento\n\nEn programación, no queremos que otros programadores (o nosotros mismos por error) modifiquen directamente variables críticas. Por ejemplo, nadie debería hacer `nave.energia = 9999` saltándose las reglas del juego.\n\n### La Convención del Guion Bajo (`_`)\nA diferencia de lenguajes como Java o C++, Python no tiene variables \"estrictamente privadas\" a nivel de compilador. En su lugar, usamos el **encapsulamiento por convención**: Si nombras a un atributo con un guion bajo inicial (ej. `_energia`), le estás gritando al mundo: *\"Este atributo es de uso interno, no lo toques desde afuera\"*.\n\nPara interactuar de forma segura con estos atributos protegidos, creamos **métodos**.\n\n```python\nclass Bateria:\n    def __init__(self):\n        self._carga = 0  # Atributo \"protegido\"\n        \n    def recargar(self, cantidad):\n        self._carga += cantidad\n        if self._carga > 100:\n            self._carga = 100\n            \n    def obtener_carga(self):\n        return self._carga\n```\n\n> [!WARNING]\n> Recuerda: En Python, el guion bajo `_` es una **convención**. No prohíbe el acceso a nivel de máquina, pero usar directamente `mi_objeto._carga` fuera de la clase es una pésima práctica (bad smell).\n\n---\n\n## 6. Persistencia de Datos y Manejo de Archivos (I/O)\n\nAl apagar el programa, toda la memoria RAM se limpia y tus objetos desaparecen. Para evitarlo, escribimos información en el disco duro.\n\nPython provee la función `open(ruta, modo, encoding=\"utf-8\")` para trabajar con archivos:\n\n> [!NOTE]\n> Es altamente recomendado siempre usar `encoding=\"utf-8\"` al abrir archivos para evitar problemas de lectura/escritura con tildes (á, é, í) y caracteres especiales (ñ, emojis).\n\n- Modo `'r'` (Read): Solo lectura (falla si el archivo no existe).\n- Modo `'w'` (Write): Escribe desde cero. **Sobrescribe** todo el archivo, borrando el contenido anterior.\n- Modo `'a'` (Append): Agrega contenido al final del archivo sin borrar lo que ya existía.\n\n### Context Managers (`with`)\nSiempre debes cerrar un archivo después de abrirlo (`archivo.close()`). Para evitar olvidar esto, Python tiene el bloque `with`. Cuando el bloque de código dentro del `with` termina (por éxito o por error), Python cierra el archivo automáticamente.\n\n```python\n# Modo Write (sobrescribe)\nwith open(\"reporte.txt\", \"w\", encoding=\"utf-8\") as archivo:\n    archivo.write(\"Este es un nuevo reporte.\\n\")\n\n# Modo Append (agrega al final)\nwith open(\"reporte.txt\", \"a\", encoding=\"utf-8\") as archivo:\n    archivo.write(\"Agregando una nueva línea.\\n\")\n```\n\nNota: Es muy importante incluir saltos de línea explícitos (`\\n`) al escribir, ya que `write()` no los agrega por ti.\n",
         "preguntas": [
             {
                 "id": 1,
@@ -203,24 +203,24 @@
             {
                 "id": 5,
                 "titulo": "5. Bitácora Espacial: I/O (Archivos)",
-                "objetivo": "Crea una función (fuera de la clase) llamada `registrar_bitacora(nave, ruta_archivo)`. Esta función debe usar `open` en modo `'a'` (append) para escribir el `estado()` de la nave seguido de un salto de línea (`\\n`) en el archivo indicado por `ruta_archivo`. Utiliza un bloque `with` para asegurar el cierre del archivo.",
+                "objetivo": "Crea una función (fuera de la clase) llamada `registrar_bitacora(nave, ruta_archivo)`. Esta función debe usar `open` en modo `'a'` (append) y asegurarte de agregar `encoding='utf-8'` para escribir el `estado()` de la nave seguido de un salto de línea (`\\n`) en el archivo indicado por `ruta_archivo`. Utiliza un bloque `with` para asegurar el cierre del archivo.",
                 "nombre_archivo": "main.py",
                 "soporte": [],
                 "casos_prueba": [
                     {
-                        "input": "import os; n = Nave('Apolo'); registrar_bitacora(n, 'test.txt'); print(open('test.txt').read().strip()); os.remove('test.txt')",
+                        "input": "import os; n = Nave('Apolo'); registrar_bitacora(n, 'test.txt'); print(open('test.txt', encoding='utf-8').read().strip()); os.remove('test.txt')",
                         "output": "Apolo (Explorador) - Energía: 100"
                     },
                     {
-                        "input": "import os; n = Nave('Viper', 'Caza'); n.recibir_dano(50); registrar_bitacora(n, 'test2.txt'); print(open('test2.txt').read().strip()); os.remove('test2.txt')",
+                        "input": "import os; n = Nave('Viper', 'Caza'); n.recibir_dano(50); registrar_bitacora(n, 'test2.txt'); print(open('test2.txt', encoding='utf-8').read().strip()); os.remove('test2.txt')",
                         "output": "Viper (Caza) - Energía: 50"
                     },
                     {
-                        "input": "import os; n1 = Nave('A'); n2 = Nave('B'); registrar_bitacora(n1, 'test3.txt'); registrar_bitacora(n2, 'test3.txt'); print(open('test3.txt').read().splitlines()); os.remove('test3.txt')",
+                        "input": "import os; n1 = Nave('A'); n2 = Nave('B'); registrar_bitacora(n1, 'test3.txt'); registrar_bitacora(n2, 'test3.txt'); print(open('test3.txt', encoding='utf-8').read().splitlines()); os.remove('test3.txt')",
                         "output": "['A (Explorador) - Energía: 100', 'B (Explorador) - Energía: 100']"
                     },
                     {
-                        "input": "import os; n = Nave('X'); n.recibir_dano(100); registrar_bitacora(n, 'test4.txt'); print(open('test4.txt').read() == 'X (Explorador) - Energía: 0\\n'); os.remove('test4.txt')",
+                        "input": "import os; n = Nave('X'); n.recibir_dano(100); registrar_bitacora(n, 'test4.txt'); print(open('test4.txt', encoding='utf-8').read() == 'X (Explorador) - Energía: 0\\n'); os.remove('test4.txt')",
                         "output": "True"
                     },
                     {
@@ -228,23 +228,23 @@
                         "output": "True"
                     },
                     {
-                        "input": "import os; n = Nave('Ghost'); n.recibir_dano(10); registrar_bitacora(n, 't5.txt'); print(open('t5.txt').read() == 'Ghost (Explorador) - Energía: 90\\n'); os.remove('t5.txt')",
+                        "input": "import os; n = Nave('Ghost'); n.recibir_dano(10); registrar_bitacora(n, 't5.txt'); print(open('t5.txt', encoding='utf-8').read() == 'Ghost (Explorador) - Energía: 90\\n'); os.remove('t5.txt')",
                         "output": "True"
                     },
                     {
-                        "input": "import os; n = Nave('Z'); registrar_bitacora(n, 't6.txt'); text = open('t6.txt').read(); print(text[-1] == '\\n'); os.remove('t6.txt')",
+                        "input": "import os; n = Nave('Z'); registrar_bitacora(n, 't6.txt'); text = open('t6.txt', encoding='utf-8').read(); print(text[-1] == '\\n'); os.remove('t6.txt')",
                         "output": "True"
                     },
                     {
-                        "input": "import os; open('t7.txt', 'w').write('Inicio\\n'); n = Nave('A'); registrar_bitacora(n, 't7.txt'); print(open('t7.txt').read().splitlines()); os.remove('t7.txt')",
+                        "input": "import os; open('t7.txt', 'w', encoding='utf-8').write('Inicio\\n'); n = Nave('A'); registrar_bitacora(n, 't7.txt'); print(open('t7.txt', encoding='utf-8').read().splitlines()); os.remove('t7.txt')",
                         "output": "['Inicio', 'A (Explorador) - Energía: 100']"
                     },
                     {
-                        "input": "import os; n = Nave('W'); registrar_bitacora(n, 't8.txt'); print(len(open('t8.txt').read().splitlines())); os.remove('t8.txt')",
+                        "input": "import os; n = Nave('W'); registrar_bitacora(n, 't8.txt'); print(len(open('t8.txt', encoding='utf-8').read().splitlines())); os.remove('t8.txt')",
                         "output": "1"
                     },
                     {
-                        "input": "import os; n = Nave('M'); n.recibir_dano(1); registrar_bitacora(n, 't9.txt'); print('Energía: 99' in open('t9.txt').read()); os.remove('t9.txt')",
+                        "input": "import os; n = Nave('M'); n.recibir_dano(1); registrar_bitacora(n, 't9.txt'); print('Energía: 99' in open('t9.txt', encoding='utf-8').read()); os.remove('t9.txt')",
                         "output": "True"
                     }
                 ]
@@ -843,6 +843,378 @@
                     {
                         "input": "res = crear_tabla({'x':[1,2], 'y':[3,4]}); print(res.shape)",
                         "output": "(2, 2)"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Interrogación 1",
+        "tipo": "Interrogaciones",
+        "contenido": "\n# Interrogación 1: Prueba de Fuego 🚀\n\nHas completado con éxito la primera etapa del entrenamiento. Esta Interrogación evaluará todos los conocimientos adquiridos desde la Semana 1 hasta la Semana 5.\n\n## Temas Evaluados:\n1. **Semana 1:** Programación Orientada a Objetos Básica y Manejo de Archivos (`encoding='utf-8'`).\n\n2. **Semana 2:** Entorno de Trabajo (Se evalúa tu capacidad de resolver problemas de forma autónoma).\n\n3. **Semana 3:** Estructuras de Datos Avanzadas (Sets, Diccionarios, Tuplas, `*args`, `**kwargs`).\n\n4. **Semana 4:** Programación Orientada a Objetos Avanzada (Herencia, Polimorfismo, Clases Abstractas y Propiedades).\n\n5. **Semana 5:** Excepciones, Manejo de Errores e Iterables (Generadores con `yield`).\n\n> [!WARNING]\n> Recuerda que en estas evaluaciones el código se prueba de manera estricta. Lee detalladamente los objetivos de cada pregunta, los nombres de las clases y funciones solicitadas, y asegúrate de cumplir con los retornos esperados.\n\n¡Mucho éxito, cadete! Tienes todo lo necesario para superar esta prueba.\n",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Bitácora Segura (Archivos)",
+                "objetivo": "Crea una función llamada `guardar_registro(archivo, texto)`. La función debe abrir el archivo usando la ruta proporcionada en el argumento `archivo` en modo `'a'` (append) y asegurarse de utilizar obligatoriamente `encoding='utf-8'`. Luego, debe escribir el `texto` dentro del archivo y cerrarlo correctamente (recomendado usar `with open(...)`).",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "import os; guardar_registro('test_i1.txt', 'Registro Épico'); print(open('test_i1.txt', encoding='utf-8').read().strip()); os.remove('test_i1.txt')",
+                        "output": "Registro Épico"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Separador Analítico (*args y Sets)",
+                "objetivo": "Crea la función `agrupar(*args)`. La función recibirá una cantidad indefinida de números enteros. Debes separar estos números en pares e impares, y eliminar cualquier número duplicado utilizando `set`. La función debe retornar una **tupla** que contenga exactamente dos conjuntos: `(set_pares, set_impares)`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "p, i = agrupar(1, 2, 2, 3, 4, 5, 5); print(sorted(list(p)), sorted(list(i)))",
+                        "output": "[2, 4] [1, 3, 5]"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Arquitectura Robusta (OOP Avanzado)",
+                "objetivo": "Importa `ABC` y `abstractmethod` del módulo `abc`. Crea una clase abstracta `Vehiculo(ABC)` con un método abstracto llamado `moverse(self)`. Luego, crea una subclase llamada `Nave` que herede de `Vehiculo`. \n1. Sobrescribe el método `moverse` para que retorne el string `'Volando'`.\n2. Crea una propiedad usando el decorador `@property` llamada `velocidad` que retorne el número entero `100`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "n = Nave(); print(n.moverse(), n.velocidad)",
+                        "output": "Volando 100"
+                    },
+                    {
+                        "input": "from abc import ABC; print(issubclass(Vehiculo, ABC) and issubclass(Nave, Vehiculo))",
+                        "output": "True"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Escudos Arriba (Excepciones)",
+                "objetivo": "Primero, define una excepción personalizada vacía llamada `RangoInvalidoError` que herede de `Exception`. Luego, crea una función `acceder_dato(lista, indice)` que intente retornar el elemento de la lista en la posición `indice`. Utiliza un bloque `try-except` para atrapar específicamente un `IndexError`. Si ocurre el error, utiliza la palabra clave `raise` para lanzar tu propia excepción `RangoInvalidoError`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(acceder_dato(['A', 'B'], 0))",
+                        "output": "A"
+                    },
+                    {
+                        "input": "try: acceder_dato([], 5)\nexcept Exception as e: print(type(e).__name__)",
+                        "output": "RangoInvalidoError"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Ahorrando Memoria (Generadores)",
+                "objetivo": "Crea una función generadora llamada `filtrar_textos(iterable)`. Esta función recibirá una lista con múltiples tipos de datos (números, booleanos, strings, etc). Usando un ciclo y la palabra clave `yield`, la función debe producir (emitir) únicamente los elementos que sean de tipo `str` (string). *Pista: puedes usar `type(elemento) == str` o `isinstance(elemento, str)`*.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "gen = filtrar_textos([1, 'Alfa', True, 'Beta', 3.14]); print(list(gen))",
+                        "output": "['Alfa', 'Beta']"
+                    },
+                    {
+                        "input": "print(type(filtrar_textos([])).__name__)",
+                        "output": "generator"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Compilado: OOP Básica y Archivos (Semana 1)",
+        "tipo": "Compilados",
+        "contenido": "# Compilado de Ejercicios: OOP Básica y Archivos\n\nEste es un compilado de entrenamiento enfocado exclusivamente en los conceptos de la Semana 1. Aquí podrás practicar intensivamente la creación de clases, atributos, métodos y el manejo de archivos de texto seguro utilizando `encoding='utf-8'`.",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Creación de Clase",
+                "objetivo": "Crea una clase `Planeta`. Su constructor debe recibir y asignar los atributos de instancia `nombre` y `gravedad`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "p = Planeta('Marte', 3.7); print(p.nombre, p.gravedad)",
+                        "output": "Marte 3.7"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Métodos de Instancia",
+                "objetivo": "Agrega a la clase `Planeta` un método de instancia llamado `rotar(self)` que retorne el string `'Girando'`. Recuerda que necesitas incluir el `__init__` con `nombre` y `gravedad` de la pregunta anterior.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "p = Planeta('Tierra', 9.8); print(p.rotar())",
+                        "output": "Girando"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Variable de Clase",
+                "objetivo": "Crea la clase `Galaxia`. Añade una variable de clase `planetas_descubiertos = 0`. En el `__init__`, cada vez que se instancie una Galaxia, aumenta esa variable de clase en 1.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "Galaxia.planetas_descubiertos = 0; g1=Galaxia(); g2=Galaxia(); print(Galaxia.planetas_descubiertos)",
+                        "output": "2"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Encapsulamiento Básico",
+                "objetivo": "Crea la clase `CajaFuerte`. En su constructor inicializa un atributo protegido `self._secreto = '123'`. Crea un método `obtener_secreto(self)` que retorne el valor de `_secreto`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "c = CajaFuerte(); print(c.obtener_secreto())",
+                        "output": "123"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Lector Universal (utf-8)",
+                "objetivo": "Crea una función `leer_archivo(ruta)`. Debe usar `open` en modo lectura (`'r'`) con `encoding='utf-8'`. La función debe retornar el contenido completo del archivo usando `.read()`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "import os; open('temp_c1.txt', 'w', encoding='utf-8').write('Línea\\nÉxito'); print(leer_archivo('temp_c1.txt')); os.remove('temp_c1.txt')",
+                        "output": "Línea\nÉxito"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Compilado: Estructuras de Datos (Semana 3)",
+        "tipo": "Compilados",
+        "contenido": "# Compilado de Ejercicios: Estructuras de Datos\n\nEste compilado pone a prueba tu dominio sobre Listas, Tuplas, Diccionarios, Sets y el desempaquetamiento con `*args` y `**kwargs` vistos en la Semana 3.",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Jugando con Listas",
+                "objetivo": "Crea la función `invertir_cortar(lista)`. Debe recibir una lista, invertir su orden y luego retornar la lista invertida pero sin su último elemento.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(invertir_cortar([1, 2, 3, 4]))",
+                        "output": "[4, 3, 2]"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Tuplas inmutables",
+                "objetivo": "Crea la función `coordenadas()`. Debe retornar exactamente una tupla con los números `10, 20, 30`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "res = coordenadas(); print(type(res).__name__, res)",
+                        "output": "tuple (10, 20, 30)"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Diccionarios Frecuentes",
+                "objetivo": "Crea la función `contar_letras(palabra)`. Debe retornar un diccionario donde cada llave sea una letra de la palabra y su valor sea la cantidad de veces que aparece.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(contar_letras('banana'))",
+                        "output": "{'b': 1, 'a': 3, 'n': 2}"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Intersección de Sets",
+                "objetivo": "Crea la función `elementos_comunes(l1, l2)`. Debe recibir dos listas, convertirlas a Sets y retornar un nuevo Set con los elementos que existan en ambas listas simultáneamente.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "res = elementos_comunes([1,2,3], [2,3,4]); print(sorted(list(res)))",
+                        "output": "[2, 3]"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Args Numéricos",
+                "objetivo": "Crea la función `sumar_todo(*args)`. Usando `*args`, recibe una cantidad ilimitada de números y retorna la suma de todos ellos usando la función nativa `sum()`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(sumar_todo(5, 10, 15))",
+                        "output": "30"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Compilado: OOP Avanzado (Semana 4)",
+        "tipo": "Compilados",
+        "contenido": "# Compilado de Ejercicios: OOP Avanzado\n\nPrepárate para usar todo el potencial de la Programación Orientada a Objetos: Herencia, Polimorfismo, Clases Abstractas y el decorador `@property` (Semana 4).",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Herencia Simple",
+                "objetivo": "Crea una clase `Animal` con un método `respirar(self)` que retorne `'Sniff'`. Luego crea una subclase `Perro` que herede de `Animal` y añade un método `ladrar(self)` que retorne `'Guau'`. No uses constructores.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "p = Perro(); print(p.respirar(), p.ladrar())",
+                        "output": "Sniff Guau"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Herencia e Inicialización (super)",
+                "objetivo": "Crea `Guerrero` con `__init__(self, nombre)`. Crea `Paladin` que herede de `Guerrero`, su `__init__(self, nombre, luz)` debe usar `super().__init__(nombre)` para inicializar el nombre y luego asignar el atributo de instancia `luz`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "p = Paladin('Arthur', 100); print(p.nombre, p.luz)",
+                        "output": "Arthur 100"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Clases Abstractas (ABC)",
+                "objetivo": "Importa `ABC` y `abstractmethod` de `abc`. Crea la clase abstracta `Figura(ABC)` con un método abstracto `area(self)`. Si lo hiciste bien, no se podrá instanciar la clase Figura.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "try: Figura()\nexcept TypeError: print('Bloqueado')",
+                        "output": "Bloqueado"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Decorador @property",
+                "objetivo": "Crea la clase `Termometro`. Su `__init__` define `self.celsius = 0`. Añade un método `fahrenheit(self)` y decóralo con `@property`. Este método debe calcular y retornar la temperatura en Fahrenheit: `(self.celsius * 9/5) + 32`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "t = Termometro(); t.celsius = 100; print(t.fahrenheit)",
+                        "output": "212.0"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Polimorfismo Funcional",
+                "objetivo": "Imagina que existen muchas clases distintas que tienen un método `encender()`. Crea una función `activar_todo(lista_objetos)`. Esta función debe iterar sobre la lista y llamar al método `encender()` de cada objeto, retornando una lista con todos los resultados obtenidos.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "class A:\n def encender(self): return 'A'\nclass B:\n def encender(self): return 'B'\nprint(activar_todo([A(), B()]))",
+                        "output": "['A', 'B']"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Compilado: Excepciones e Iteradores (Semana 5)",
+        "tipo": "Compilados",
+        "contenido": "# Compilado de Ejercicios: Excepciones e Iteradores\n\nDomina el manejo de fallos y la creación de secuencias eficientes a través de `try-except`, `raise`, excepciones personalizadas y generadores con `yield` (Semana 5).",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Atrapando el ValueError",
+                "objetivo": "Crea la función `convertir_entero(texto)`. Intenta transformar `texto` a `int()`. Si tiene éxito, retorna el entero. Si falla con `ValueError`, atrápalo usando `try-except` y retorna `'Error de formato'`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(convertir_entero('10'), convertir_entero('hola'))",
+                        "output": "10 Error de formato"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Levantando Excepciones (raise)",
+                "objetivo": "Crea la función `comprobar_positivo(numero)`. Si el número es menor a 0, levanta un `ValueError` con el mensaje exacto `'Negativo'`. Si es positivo o 0, retorna `'Aprobado'`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "try: comprobar_positivo(-5)\nexcept ValueError as e: print(e)",
+                        "output": "Negativo"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Mi Propio Error",
+                "objetivo": "Crea una clase vacía `SaldoInsuficienteError` que herede de `Exception`. Luego, crea una función `retirar(saldo, monto)`. Si `monto` es mayor a `saldo`, lanza tu `SaldoInsuficienteError`. Si no, retorna `saldo - monto`.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "try: retirar(10, 20)\nexcept Exception as e: print(type(e).__name__)",
+                        "output": "SaldoInsuficienteError"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Generador Básico (yield)",
+                "objetivo": "Crea la función generadora `conteo_regresivo(n)`. Usando un ciclo `while` y la palabra `yield`, debe entregar los números desde `n` hasta `1` de forma descendente.",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "print(list(conteo_regresivo(3)))",
+                        "output": "[3, 2, 1]"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Generador Infinito Controlado",
+                "objetivo": "Crea un generador infinito `generar_pares()`. Debe iniciar en 2 e ir emitiendo con `yield` todos los números pares (2, 4, 6...).",
+                "nombre_archivo": "main.py",
+                "soporte": [],
+                "casos_prueba": [
+                    {
+                        "input": "g = generar_pares(); print(next(g), next(g), next(g))",
+                        "output": "2 4 6"
                     }
                 ]
             }
